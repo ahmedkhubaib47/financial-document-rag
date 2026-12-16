@@ -1,1 +1,454 @@
-[{"question":"What was the CET1 ratio at year-end and what target range does management use?","relevant_doc_ids":["meridian-bancorp-capital-liquidity"]},{"question":"How large were high-quality liquid assets and the liquidity coverage ratio?","relevant_doc_ids":["meridian-bancorp-capital-liquidity"]},{"question":"What share of deposits was uninsured?","relevant_doc_ids":["meridian-bancorp-capital-liquidity"]},{"question":"What were fourth-quarter net income and net interest margin?","relevant_doc_ids":["meridian-bancorp-earnings-note"]},{"question":"How much was the provision for credit losses in the fourth quarter?","relevant_doc_ids":["meridian-bancorp-earnings-note","meridian-bancorp-credit-risk"]},{"question":"What percentage of loans were nonperforming and which segment is monitored most closely?","relevant_doc_ids":["meridian-bancorp-credit-risk"]},{"question":"How is the allowance for credit losses estimated under CECL?","relevant_doc_ids":["meridian-bancorp-credit-risk"]},{"question":"What happens to net interest income if rates rise by 100 basis points?","relevant_doc_ids":["meridian-bancorp-treasury-irr"]},{"question":"What is the duration of the available-for-sale securities portfolio and its unrealized losses?","relevant_doc_ids":["meridian-bancorp-treasury-irr"]},{"question":"How does the bank prevent payment fraud and handle high-risk wires?","relevant_doc_ids":["meridian-bancorp-operational-risk"]},{"question":"How are fraud and credit models validated under model risk management?","relevant_doc_ids":["meridian-bancorp-operational-risk"]},{"question":"What spread did the annuity portfolio earn and what was the average credited rate?","relevant_doc_ids":["northgate-annuity-reserving"]},{"question":"How sensitive are annuity reserves to a change in discount rates?","relevant_doc_ids":["northgate-annuity-reserving"]}]
+[
+  {
+    "question": "What was the CET1 ratio at year-end and what target range does management use?",
+    "relevant_doc_ids": [
+      "meridian-bancorp-capital-liquidity"
+    ],
+    "relevant_sections": [
+      "Capital position"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "How large were high-quality liquid assets and the liquidity coverage ratio?",
+    "relevant_doc_ids": [
+      "meridian-bancorp-capital-liquidity"
+    ],
+    "relevant_sections": [
+      "Liquidity"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "What share of deposits was uninsured?",
+    "relevant_doc_ids": [
+      "meridian-bancorp-capital-liquidity"
+    ],
+    "relevant_sections": [
+      "Liquidity"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "How much contingent funding capacity is pre-positioned at the Federal Home Loan Bank and discount window?",
+    "relevant_doc_ids": [
+      "meridian-bancorp-capital-liquidity"
+    ],
+    "relevant_sections": [
+      "Liquidity"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "What were total deposits and noninterest-bearing deposits at year-end?",
+    "relevant_doc_ids": [
+      "meridian-bancorp-capital-liquidity"
+    ],
+    "relevant_sections": [
+      "Funding profile"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "What fraction of total funding came from wholesale funding and what was its weighted-average maturity?",
+    "relevant_doc_ids": [
+      "meridian-bancorp-capital-liquidity"
+    ],
+    "relevant_sections": [
+      "Funding profile"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "How did risk-weighted assets and retained earnings affect the capital ratio?",
+    "relevant_doc_ids": [
+      "meridian-bancorp-capital-liquidity"
+    ],
+    "relevant_sections": [
+      "Capital position"
+    ],
+    "answerable": true,
+    "category": "reasoning"
+  },
+  {
+    "question": "What were fourth-quarter net income and net interest margin?",
+    "relevant_doc_ids": [
+      "meridian-bancorp-earnings-note"
+    ],
+    "relevant_sections": [
+      "Fourth-quarter results"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "How much was the provision for credit losses in the fourth quarter?",
+    "relevant_doc_ids": [
+      "meridian-bancorp-earnings-note"
+    ],
+    "relevant_sections": [
+      "Credit costs"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "What were net charge-offs as a percentage of average loans?",
+    "relevant_doc_ids": [
+      "meridian-bancorp-earnings-note"
+    ],
+    "relevant_sections": [
+      "Credit costs"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "What efficiency ratio did the bank report and how much did it spend on payments modernization?",
+    "relevant_doc_ids": [
+      "meridian-bancorp-earnings-note"
+    ],
+    "relevant_sections": [
+      "Expenses and efficiency"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "How many shares did the bank repurchase and what dividend was declared?",
+    "relevant_doc_ids": [
+      "meridian-bancorp-earnings-note"
+    ],
+    "relevant_sections": [
+      "Expenses and efficiency"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "What percentage of loans were nonperforming and which segment is monitored most closely?",
+    "relevant_doc_ids": [
+      "meridian-bancorp-credit-risk"
+    ],
+    "relevant_sections": [
+      "Asset quality"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "How is the allowance for credit losses estimated under CECL?",
+    "relevant_doc_ids": [
+      "meridian-bancorp-credit-risk"
+    ],
+    "relevant_sections": [
+      "Allowance methodology"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "What share of the loan portfolio is commercial real estate and how large is office-sector exposure?",
+    "relevant_doc_ids": [
+      "meridian-bancorp-credit-risk"
+    ],
+    "relevant_sections": [
+      "Loan portfolio composition"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "How much did criticized loans increase and what drove the downgrades?",
+    "relevant_doc_ids": [
+      "meridian-bancorp-credit-risk"
+    ],
+    "relevant_sections": [
+      "Asset quality"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "How are CECL models validated, including challenger models and backtesting?",
+    "relevant_doc_ids": [
+      "meridian-bancorp-credit-risk"
+    ],
+    "relevant_sections": [
+      "Allowance methodology"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "What happens to net interest income if rates rise by 100 basis points?",
+    "relevant_doc_ids": [
+      "meridian-bancorp-treasury-irr"
+    ],
+    "relevant_sections": [
+      "Interest rate risk position"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "What happens to net interest income and economic value of equity under rate shocks?",
+    "relevant_doc_ids": [
+      "meridian-bancorp-treasury-irr"
+    ],
+    "relevant_sections": [
+      "Interest rate risk position"
+    ],
+    "answerable": true,
+    "category": "reasoning"
+  },
+  {
+    "question": "What is the duration of the available-for-sale securities portfolio and its unrealized losses?",
+    "relevant_doc_ids": [
+      "meridian-bancorp-treasury-irr"
+    ],
+    "relevant_sections": [
+      "Securities portfolio"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "How large is the held-to-maturity portfolio and what does it consist of?",
+    "relevant_doc_ids": [
+      "meridian-bancorp-treasury-irr"
+    ],
+    "relevant_sections": [
+      "Securities portfolio"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "How does the bank hedge fixed-rate loan exposure with interest rate swaps?",
+    "relevant_doc_ids": [
+      "meridian-bancorp-treasury-irr"
+    ],
+    "relevant_sections": [
+      "Hedging activity"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "How does the bank prevent payment fraud and handle high-risk wires?",
+    "relevant_doc_ids": [
+      "meridian-bancorp-operational-risk"
+    ],
+    "relevant_sections": [
+      "Fraud prevention"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "How much attempted fraud loss did the bank prevent in 2025 and which fraud categories grew fastest?",
+    "relevant_doc_ids": [
+      "meridian-bancorp-operational-risk"
+    ],
+    "relevant_sections": [
+      "Fraud prevention"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "How are fraud and credit models validated under model risk management?",
+    "relevant_doc_ids": [
+      "meridian-bancorp-operational-risk"
+    ],
+    "relevant_sections": [
+      "Model risk management"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "Who must approve material model changes before production deployment?",
+    "relevant_doc_ids": [
+      "meridian-bancorp-operational-risk"
+    ],
+    "relevant_sections": [
+      "Model risk management"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "What spread did the annuity portfolio earn and what was the average credited rate?",
+    "relevant_doc_ids": [
+      "northgate-annuity-reserving"
+    ],
+    "relevant_sections": [
+      "Annuity portfolio"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "How large was the fixed indexed annuity account value and what were surrender rates?",
+    "relevant_doc_ids": [
+      "northgate-annuity-reserving"
+    ],
+    "relevant_sections": [
+      "Annuity portfolio"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "How sensitive are annuity reserves to a change in discount rates?",
+    "relevant_doc_ids": [
+      "northgate-annuity-reserving"
+    ],
+    "relevant_sections": [
+      "Reserving and valuation"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "Under what accounting standard are annuity reserves calculated and which assumptions are reviewed annually?",
+    "relevant_doc_ids": [
+      "northgate-annuity-reserving"
+    ],
+    "relevant_sections": [
+      "Reserving and valuation"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "How are equity market exposures from indexed annuity guarantees hedged?",
+    "relevant_doc_ids": [
+      "northgate-annuity-reserving"
+    ],
+    "relevant_sections": [
+      "Risk management"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "What were asset and liability durations and the risk-based capital ratio?",
+    "relevant_doc_ids": [
+      "northgate-annuity-reserving"
+    ],
+    "relevant_sections": [
+      "Risk management"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "Which document discusses both liquidity coverage and uninsured deposits?",
+    "relevant_doc_ids": [
+      "meridian-bancorp-capital-liquidity"
+    ],
+    "relevant_sections": [
+      "Liquidity"
+    ],
+    "answerable": true,
+    "category": "paraphrase"
+  },
+  {
+    "question": "Where does the bank describe deposit repricing floors limiting funding-cost relief?",
+    "relevant_doc_ids": [
+      "meridian-bancorp-treasury-irr"
+    ],
+    "relevant_sections": [
+      "Interest rate risk position"
+    ],
+    "answerable": true,
+    "category": "paraphrase"
+  },
+  {
+    "question": "What qualitative reserve was built for office-sector refinancing risk?",
+    "relevant_doc_ids": [
+      "meridian-bancorp-credit-risk"
+    ],
+    "relevant_sections": [
+      "Allowance methodology"
+    ],
+    "answerable": true,
+    "category": "paraphrase"
+  },
+  {
+    "question": "How does the insurer match asset duration against liability duration?",
+    "relevant_doc_ids": [
+      "northgate-annuity-reserving"
+    ],
+    "relevant_sections": [
+      "Risk management"
+    ],
+    "answerable": true,
+    "category": "paraphrase"
+  },
+  {
+    "question": "What is the capital city of France and its population?",
+    "relevant_doc_ids": [],
+    "relevant_sections": [],
+    "answerable": false,
+    "category": "unanswerable"
+  },
+  {
+    "question": "How many branches does Meridian Bancorp operate in Ohio?",
+    "relevant_doc_ids": [],
+    "relevant_sections": [],
+    "answerable": false,
+    "category": "unanswerable"
+  },
+  {
+    "question": "Who is the chief executive officer of Northgate Insurance Group?",
+    "relevant_doc_ids": [],
+    "relevant_sections": [],
+    "answerable": false,
+    "category": "unanswerable"
+  },
+  {
+    "question": "What is Meridian Bancorp's current stock price?",
+    "relevant_doc_ids": [],
+    "relevant_sections": [],
+    "answerable": false,
+    "category": "unanswerable"
+  },
+  {
+    "question": "How much cryptocurrency does the bank hold on its balance sheet?",
+    "relevant_doc_ids": [],
+    "relevant_sections": [],
+    "answerable": false,
+    "category": "unanswerable"
+  },
+  {
+    "question": "What was Meridian Bancorp's mortgage origination volume in Texas last year?",
+    "relevant_doc_ids": [],
+    "relevant_sections": [],
+    "answerable": false,
+    "category": "unanswerable"
+  },
+  {
+    "question": "How many employees does Northgate Insurance Group have?",
+    "relevant_doc_ids": [],
+    "relevant_sections": [],
+    "answerable": false,
+    "category": "unanswerable"
+  },
+  {
+    "question": "What dividend will Meridian Bancorp declare in the second quarter of 2026?",
+    "relevant_doc_ids": [],
+    "relevant_sections": [],
+    "answerable": false,
+    "category": "unanswerable"
+  }
+]

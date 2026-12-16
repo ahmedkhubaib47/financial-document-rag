@@ -31,3 +31,11 @@ def test_sample_corpus_identifiers_never_reach_the_index(pipeline):
     assert "88231-004417" not in indexed_text
     assert "jane.example@example.com" not in indexed_text
     assert pipeline.redaction_counts
+
+
+def test_accession_numbers_and_years_are_not_redacted():
+    # Long digit strings in public filings must survive ingestion.
+    text = "Accession 0000086312-26-000065, filed 2026. Years 2025 2024 2023."
+    result = redact_sensitive(text)
+    assert result.text == text
+    assert "payment_card" not in result.counts

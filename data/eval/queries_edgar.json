@@ -1,0 +1,308 @@
+[
+  {
+    "question": "How does Travelers describe catastrophe losses from hurricanes, wildfires and changing climate conditions?",
+    "relevant_doc_ids": [
+      "trv-10k-fy2025-excerpt"
+    ],
+    "relevant_sections": [
+      "Item 1A. Risk Factors"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "Why could inadequate loss reserves or reserve estimation uncertainty hurt Travelers' results?",
+    "relevant_doc_ids": [
+      "trv-10k-fy2025-excerpt"
+    ],
+    "relevant_sections": [
+      "Item 1A. Risk Factors"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "How do inflation and social inflation affect Travelers' claims costs and reserves?",
+    "relevant_doc_ids": [
+      "trv-10k-fy2025-excerpt"
+    ],
+    "relevant_sections": [
+      "Item 1A. Risk Factors"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "What were Travelers' significant catastrophe losses and combined ratio in 2025?",
+    "relevant_doc_ids": [
+      "trv-10k-fy2025-excerpt"
+    ],
+    "relevant_sections": [
+      "Item 7. Management's Discussion and Analysis"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "How did Travelers' net investment income and average yield perform?",
+    "relevant_doc_ids": [
+      "trv-10k-fy2025-excerpt"
+    ],
+    "relevant_sections": [
+      "Item 7. Management's Discussion and Analysis"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "What was Travelers' holding company liquidity and total investments at year-end?",
+    "relevant_doc_ids": [
+      "trv-10k-fy2025-excerpt"
+    ],
+    "relevant_sections": [
+      "Item 7. Management's Discussion and Analysis"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "How is Aflac exposed to interest rate risk from low rates in Japan?",
+    "relevant_doc_ids": [
+      "afl-10k-fy2025-excerpt"
+    ],
+    "relevant_sections": [
+      "Item 1A. Risk Factors"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "What happens to Aflac's investment portfolio and dividend capacity if credit spreads widen?",
+    "relevant_doc_ids": [
+      "afl-10k-fy2025-excerpt"
+    ],
+    "relevant_sections": [
+      "Item 1A. Risk Factors"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "How could a downgrade of Japan's sovereign credit profile affect Aflac?",
+    "relevant_doc_ids": [
+      "afl-10k-fy2025-excerpt"
+    ],
+    "relevant_sections": [
+      "Item 1A. Risk Factors"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "How does Aflac evaluate performance excluding foreign currency translation and the yen exchange rate?",
+    "relevant_doc_ids": [
+      "afl-10k-fy2025-excerpt"
+    ],
+    "relevant_sections": [
+      "Item 7. Management's Discussion and Analysis"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "How does Aflac define adjusted earnings and adjusted book value?",
+    "relevant_doc_ids": [
+      "afl-10k-fy2025-excerpt"
+    ],
+    "relevant_sections": [
+      "Item 7. Management's Discussion and Analysis"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "What hedging activities does Aflac use for foreign currency exposure in its Japan segment?",
+    "relevant_doc_ids": [
+      "afl-10k-fy2025-excerpt"
+    ],
+    "relevant_sections": [
+      "Item 7. Management's Discussion and Analysis"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "How do credit spread widening and equity market declines affect MetLife?",
+    "relevant_doc_ids": [
+      "met-10k-fy2025-excerpt"
+    ],
+    "relevant_sections": [
+      "Item 1A. Risk Factors"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "What counterparty and derivatives risks does MetLife disclose?",
+    "relevant_doc_ids": [
+      "met-10k-fy2025-excerpt"
+    ],
+    "relevant_sections": [
+      "Item 1A. Risk Factors"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "How could a downgrade in MetLife's financial strength or credit ratings affect its business?",
+    "relevant_doc_ids": [
+      "met-10k-fy2025-excerpt"
+    ],
+    "relevant_sections": [
+      "Item 1A. Risk Factors"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "How do rising and sustained low interest rate environments affect MetLife's earnings?",
+    "relevant_doc_ids": [
+      "met-10k-fy2025-excerpt"
+    ],
+    "relevant_sections": [
+      "Item 7. Management's Discussion and Analysis"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "What hypothetical impact do interest rate scenarios have on MetLife's net derivative gains and market risk benefit remeasurement?",
+    "relevant_doc_ids": [
+      "met-10k-fy2025-excerpt"
+    ],
+    "relevant_sections": [
+      "Item 7. Management's Discussion and Analysis"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "How does inflation affect MetLife's business and expenses?",
+    "relevant_doc_ids": [
+      "met-10k-fy2025-excerpt"
+    ],
+    "relevant_sections": [
+      "Item 7. Management's Discussion and Analysis"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "How do catastrophes and severe weather expose Allstate to significant losses and reinsurance limits?",
+    "relevant_doc_ids": [
+      "all-10k-fy2025-excerpt"
+    ],
+    "relevant_sections": [
+      "Item 1A. Risk Factors"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "Why does Allstate need regulatory approval for rate increases and new products?",
+    "relevant_doc_ids": [
+      "all-10k-fy2025-excerpt"
+    ],
+    "relevant_sections": [
+      "Item 1A. Risk Factors"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "How could new tariffs and trade disruption affect Allstate's claims costs?",
+    "relevant_doc_ids": [
+      "all-10k-fy2025-excerpt"
+    ],
+    "relevant_sections": [
+      "Item 1A. Risk Factors"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "What drove Allstate's combined ratio, including prior year reserve reestimates and catastrophe losses?",
+    "relevant_doc_ids": [
+      "all-10k-fy2025-excerpt"
+    ],
+    "relevant_sections": [
+      "Item 7. Management's Discussion and Analysis"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "How did Allstate's premiums written and policies in force change in auto and homeowners?",
+    "relevant_doc_ids": [
+      "all-10k-fy2025-excerpt"
+    ],
+    "relevant_sections": [
+      "Item 7. Management's Discussion and Analysis"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "How do higher vehicle pricing and replacement parts costs affect Allstate Protection claims costs?",
+    "relevant_doc_ids": [
+      "all-10k-fy2025-excerpt"
+    ],
+    "relevant_sections": [
+      "Item 7. Management's Discussion and Analysis"
+    ],
+    "answerable": true,
+    "category": "factoid"
+  },
+  {
+    "question": "What was JPMorgan Chase's CET1 capital ratio at year-end?",
+    "relevant_doc_ids": [],
+    "relevant_sections": [],
+    "answerable": false,
+    "category": "unanswerable"
+  },
+  {
+    "question": "How many iPhones did Apple sell in the quarter?",
+    "relevant_doc_ids": [],
+    "relevant_sections": [],
+    "answerable": false,
+    "category": "unanswerable"
+  },
+  {
+    "question": "What is the current federal funds rate target set by the Federal Reserve?",
+    "relevant_doc_ids": [],
+    "relevant_sections": [],
+    "answerable": false,
+    "category": "unanswerable"
+  },
+  {
+    "question": "What were Progressive's premiums written in 2025?",
+    "relevant_doc_ids": [],
+    "relevant_sections": [],
+    "answerable": false,
+    "category": "unanswerable"
+  },
+  {
+    "question": "Who is the chief executive officer of Travelers and what was their total compensation?",
+    "relevant_doc_ids": [],
+    "relevant_sections": [],
+    "answerable": false,
+    "category": "unanswerable"
+  },
+  {
+    "question": "What is Aflac's stock price today?",
+    "relevant_doc_ids": [],
+    "relevant_sections": [],
+    "answerable": false,
+    "category": "unanswerable"
+  }
+]

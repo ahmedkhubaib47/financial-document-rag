@@ -8,3 +8,6 @@ data/raw/
 *.csv
 !data/sample/*.csv
 .pytest_cache/
+
+# Raw SEC filing HTML cache (multi-MB); excerpts + manifest are committed
+data/edgar/cache/

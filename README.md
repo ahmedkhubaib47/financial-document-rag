@@ -1,70 +1,285 @@
 # Financial Document RAG
 
-An independent public demonstration of a retrieval-augmented generation (RAG) system for financial documents, built with public or synthetic documents.
+A retrieval-augmented generation (RAG) system for financial documents with
+grounded citations, measured retrieval quality, and calibrated abstention —
+evaluated on a synthetic corpus and on real public SEC EDGAR 10-K excerpts.
 
-> **Disclosure:** This is an independent demonstration of relevant technical skills, developed for portfolio purposes. It is not Truist's system and contains no Truist source code, proprietary architecture, internal data or research materials. It reflects skills from graduate research experience involving a Truist-related project at Georgia State University.
+> **Disclosure:** This is an independent demonstration developed for portfolio
+> purposes. It is not Truist's system and contains no Truist or FanDuel source
+> code, proprietary architecture, internal data, or research materials. It
+> reflects skills from graduate research experience involving a Truist-related
+> project at Georgia State University. The synthetic corpus describes fictional
+> institutions; the EDGAR corpus is public SEC filings (see provenance below).
 
-## Problem
+## What this project demonstrates
 
-Financial document question-answering is only useful if answers are grounded in source text and verifiable. This system is designed around grounded citations and measured retrieval and hallucination performance, not just fluent generation.
-
-## Components
-
-- Document ingestion and PDF parsing
-- Text chunking and embeddings
-- Vector search
-- Retrieval evaluation
-- LLM response generation with grounded citations
-- Hallucination evaluation
-- Sensitive-information protection
-- FastAPI backend
-- Docker deployment
+- **Three retrievers behind one interface** — TF-IDF cosine, Okapi BM25
+  (implemented from scratch in pure Python/NumPy), and hybrid reciprocal-rank
+  fusion (RRF) of the two.
+- **Three chunking strategies compared empirically** — fixed-size windows,
+  sentence packing, and section-aware chunking that never crosses a section
+  boundary.
+- **A real public corpus** — Item 1A (Risk Factors) and Item 7 (MD&A) excerpts
+  from four insurers' FY2025 Form 10-K filings, downloaded from SEC EDGAR with
+  a reproducible downloader and a provenance manifest.
+- **Labeled evaluation with unanswerable questions** — 36 + 24 answerable
+  queries with known relevant document *and section*, plus 8 + 6
+  out-of-corpus questions used to measure abstention.
+- **Abstention threshold analysis** — coverage vs. accuracy sweeps showing how
+  the confidence threshold trades answered questions against correctly
+  declining unanswerable ones, and why rank-fusion scores break that signal.
+- **Grounded generation** — extractive answers composed only of cited source
+  sentences, with a groundedness verifier and sensitive-information redaction
+  (SSN, email, Luhn-validated payment cards, account numbers, phone) applied
+  at ingestion and again on answers.
+- **Latency/throughput benchmarks**, a **CLI**, a **FastAPI service**, and
+  **Docker** deployment. No external API keys are required.
 
 ## Architecture
 
-- `src/finrag/documents.py` — document loading (text/Markdown; PDF via optional `pypdf`)
-- `src/finrag/redaction.py` — sensitive-information redaction at ingestion and on answers
-- `src/finrag/chunking.py` — sentence-aware chunking with overlap
-- `src/finrag/index.py` — TF-IDF vector index with cosine-similarity search
-- `src/finrag/generation.py` — grounded extractive answer generation with inline citations; pluggable LLM backend interface
-- `src/finrag/grounding.py` — groundedness verification of cited claims against retrieved sources
-- `src/finrag/evaluation.py` — recall@k and MRR on a labeled query set
-- `app/main.py` — FastAPI service (`/health`, `/ingest`, `/query`)
-- `data/sample/` — synthetic financial corpus (fictional institutions)
-- `data/eval/queries.json` — labeled evaluation queries
+```
+documents ─▶ redaction ─▶ chunking ─▶ index ─▶ retrieval ─▶ extractive answer
+ (md/txt/pdf)  (ingest)   fixed/      tfidf/     top-k        + citations
+                           sentence/   bm25/                   │
+                           section     hybrid                  ▼
+                                                    groundedness verification
+                                                    + abstention threshold
+```
 
-## Evaluation Results
-
-Measured on the bundled synthetic corpus (6 documents, 13 chunks) with 13 labeled queries; reproduce with `python scripts/run_evaluation.py` (full output in `results/evaluation.json`):
-
-| Metric | Value |
+| Module | Responsibility |
 |---|---|
-| Recall@1 | 0.962 |
-| Recall@3 | 1.000 |
-| Recall@5 | 1.000 |
-| Mean reciprocal rank | 1.000 |
-| Mean answer groundedness | 1.000 |
-| Abstentions | 0 / 13 |
+| `src/finrag/documents.py` | Document loading (text/Markdown; PDF via optional `pypdf`) |
+| `src/finrag/redaction.py` | Sensitive-identifier redaction (Luhn check for cards) |
+| `src/finrag/chunking.py` | Fixed / sentence / section-aware chunking; section attribution |
+| `src/finrag/index.py` | TF-IDF cosine index |
+| `src/finrag/retrievers.py` | BM25 inverted index, hybrid RRF fusion, retriever factory |
+| `src/finrag/generation.py` | Grounded extractive answers; pluggable `AnswerBackend` for an LLM |
+| `src/finrag/grounding.py` | Verifies cited claims against retrieved sources |
+| `src/finrag/evaluation.py` | Recall/Precision/HitRate/nDCG@k, MRR, abstention sweeps |
+| `src/finrag/edgar.py` | SEC EDGAR downloader + Item 1A/7 section extractor |
+| `src/finrag/benchmark.py` | Index/query latency and throughput benchmarks |
+| `src/finrag/pipeline.py` | End-to-end ingest → answer pipeline (configurable retriever/chunking) |
+| `src/finrag/cli.py` | `python -m finrag query / evaluate / download-edgar` |
+| `app/main.py` | FastAPI service (`/health`, `/ingest`, `/query`) |
 
-Three synthetic identifiers embedded in the corpus (email, payment card, account number) were redacted at ingestion and never entered the index. These figures describe a small synthetic corpus and are not evidence of production retrieval quality.
+## Corpora and provenance
 
-## Running Locally
+### Synthetic corpus (`data/sample/`, synthetic)
+
+Six short documents about two fictional institutions (Meridian Bancorp,
+Northgate Insurance Group), 10,138 characters, with three planted synthetic
+identifiers (email, payment card, account number) that must be redacted at
+ingestion. Labeled queries: `data/eval/queries.json` (36 answerable,
+8 unanswerable).
+
+### SEC EDGAR corpus (`data/edgar/`, public filings)
+
+Item 1A and Item 7 prose excerpts (first 20,000 characters of prose per
+section; tables/numeric schedules omitted by the extractor) from the most
+recent Form 10-K of four insurance companies, downloaded from SEC EDGAR.
+Total committed excerpt text is ~160 KB; raw filing HTML (7–14 MB each) is
+cached under `data/edgar/cache/` and gitignored. Full provenance — accession
+numbers, filing dates, source URLs, SHA-256 — is in `data/edgar/manifest.json`.
+
+| Company | Ticker | Accession | Filed | Period ended | Excerpt |
+|---|---|---|---|---|---:|
+| The Travelers Companies, Inc. | TRV | 0000086312-26-000065 | 2026-02-12 | 2025-12-31 | 39,929 chars |
+| Aflac Incorporated | AFL | 0001628280-26-011402 | 2026-02-25 | 2025-12-31 | 40,423 chars |
+| MetLife, Inc. | MET | 0001099219-26-000013 | 2026-02-19 | 2025-12-31 | 39,751 chars |
+| The Allstate Corporation | ALL | 0000899051-26-000031 | 2026-02-20 | 2025-12-31 | 39,382 chars |
+
+Labeled queries: `data/eval/queries_edgar.json` (24 answerable — six per
+company across Risk Factors and MD&A — and 6 unanswerable). Questions were
+written against topics verified present in the downloaded excerpts.
+Re-download or extend with `python scripts/download_edgar.py`
+(SEC fair-access: descriptive User-Agent, spaced requests). Note that some
+large banks' 10-Ks incorporate MD&A by reference to later pages rather than
+under the Item 7 heading, so the extractor targets filers with conventional
+Item 7 sections; it raises rather than guessing when a section is not found.
+
+## Methodology
+
+- **Relevance levels.** A retrieved chunk is a hit at *document* level when its
+  document is labeled relevant, and at *section* level when its section also
+  matches. Duplicate chunks from one unit count once. Section level is the
+  informative metric here: document-level Recall@5 saturates at 1.000 on both
+  corpora (EDGAR questions name the company, as real users do).
+- **Chunk section attribution.** Section-aware chunks belong to their section
+  by construction; fixed/sentence chunks are attributed to the section
+  contributing most of their characters.
+- **Abstention.** The extractive backend abstains when no passage scores at or
+  above a confidence threshold (or no retrieved sentence overlaps the question
+  enough). Groundedness of extractive answers is 1.0 by construction, so
+  retrieval confidence is the operative signal. Sweeps replay the full
+  retrieve-then-answer step at thresholds set from top-1 score quantiles, so
+  each retriever is swept on its own score scale. *Coverage* = answerable
+  questions answered; *accuracy* = answered questions whose cited passages
+  include the labeled document/section; *unanswerable declined* = share of
+  out-of-corpus questions correctly refused.
+- **Latency.** Min-of-repeats per query on a shared development machine;
+  comparative, order-of-magnitude only. Scaling runs replicate EDGAR chunks
+  with distinct ids (latency growth only, not quality).
+
+## Results
+
+All numbers below are measured outputs of `python scripts/run_evaluation.py`;
+full grid in [`results/evaluation.json`](results/evaluation.json), generated
+tables in [`results/summary.md`](results/summary.md), figures in
+[`results/figures/`](results/figures/).
+
+### Retrieval quality (section level)
+
+Synthetic corpus — 36 answerable queries:
+
+| Chunking | Chunks | Retriever | Recall@1 | Recall@5 | Recall@10 | MRR | nDCG@5 |
+|---|---:|---|---:|---:|---:|---:|---:|
+| fixed | 13 | tfidf / bm25 / hybrid | 0.750 | 0.806 | 0.806 | 0.778 | 0.785 |
+| sentence | 13 | tfidf / bm25 / hybrid | 0.778 | 0.806 | 0.806 | 0.792 | 0.795 |
+| section | 24 | tfidf / bm25 / hybrid | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+
+SEC EDGAR corpus — 24 answerable queries:
+
+| Chunking | Chunks | Retriever | Recall@1 | Recall@5 | Recall@10 | MRR | nDCG@5 |
+|---|---:|---|---:|---:|---:|---:|---:|
+| fixed | 212 | tfidf | 0.875 | 1.000 | 1.000 | 0.925 | 0.944 |
+| fixed | 212 | bm25 | 0.833 | 1.000 | 1.000 | 0.906 | 0.930 |
+| fixed | 212 | hybrid | 0.833 | 1.000 | 1.000 | 0.906 | 0.930 |
+| sentence | 248 | tfidf | 0.875 | 1.000 | 1.000 | 0.925 | 0.944 |
+| sentence | 248 | bm25 | 0.792 | 1.000 | 1.000 | 0.885 | 0.915 |
+| sentence | 248 | hybrid | 0.833 | 1.000 | 1.000 | 0.906 | 0.930 |
+| section | 264 | tfidf / bm25 / hybrid | 0.833 | 1.000 | 1.000 | 0.904 | 0.928 |
+
+Reading the results honestly:
+
+- **Chunking matters most where sections are short.** On the synthetic corpus,
+  fixed/sentence chunks span section boundaries (only 13 chunks for 18
+  sections), capping section-level Recall@5 at 0.806; section-aware chunking
+  reaches 1.000 — helped by short, vocabulary-distinct synthetic sections and
+  the heading prefix, so treat the perfect score as a small-corpus artifact,
+  not a general claim. On EDGAR, where sections are long, all strategies reach
+  Recall@5 = 1.000 and differ only in MRR (fixed/sentence TF-IDF best, 0.925).
+- **Retrievers are close on these corpora.** TF-IDF edges BM25 on EDGAR MRR;
+  hybrid RRF lands between its components rather than above both, which is
+  expected when the two rankings largely agree. The synthetic corpus is too
+  small to separate them at all (identical metrics).
+- **End-to-end** (default TF-IDF + sentence): mean groundedness 1.000 on both
+  corpora; citation accuracy among answered 1.000; but at the default 0.05
+  threshold only 1/8 (synthetic) and 1/6 (EDGAR) unanswerable questions are
+  declined — the threshold, not retrieval, is the weak point, which motivates
+  the sweep below. The three planted synthetic identifiers were redacted at
+  ingestion; EDGAR ingestion required no redactions (accession numbers and
+  year sequences correctly survive the Luhn-checked card pattern).
+
+![Retrieval comparison](results/figures/retrieval_comparison.svg)
+![Chunking comparison](results/figures/chunking_comparison.svg)
+
+### Abstention threshold analysis (sentence chunking)
+
+Selected sweep points (full sweep in `results/summary.md`):
+
+| Corpus | Retriever | Threshold | Coverage | Accuracy | Unanswerable declined |
+|---|---|---:|---:|---:|---:|
+| synthetic | tfidf | 0.000 | 1.000 | 0.806 | 0.125 |
+| synthetic | tfidf | 0.205 | 0.861 | 0.839 | 0.750 |
+| synthetic | tfidf | 0.236 | 0.750 | 0.815 | 1.000 |
+| synthetic | bm25 | 8.756 | 0.750 | 0.889 | 1.000 |
+| synthetic | hybrid | 1.000 | 1.000 | 0.806 | 0.250 |
+| edgar | tfidf | 0.000 | 1.000 | 0.958 | 0.167 |
+| edgar | tfidf | 0.122 | 0.917 | 0.955 | 0.833 |
+| edgar | tfidf | 0.227 | 0.375 | 1.000 | 1.000 |
+| edgar | bm25 | 15.903 | 0.750 | 0.944 | 1.000 |
+| edgar | hybrid | 1.000 | 0.708 | 1.000 | 0.833 |
+
+- A moderate TF-IDF threshold buys most of the abstention benefit cheaply:
+  on EDGAR, 0.122 keeps 91.7% coverage while declining 83.3% of unanswerable
+  questions (vs. 16.7% at threshold 0).
+- **Hybrid RRF scores are nearly useless as a confidence signal**: fused scores
+  cluster at ~1.0 regardless of relevance, so the sweep has almost no usable
+  operating points between "answer everything" and "answer nothing". A
+  production hybrid system needs a calibrated confidence (e.g. a component
+  score or a learned calibrator) for abstention, separate from the fused rank.
+
+![Abstention curves](results/figures/abstention_curves.svg)
+
+### Latency and throughput (sentence chunking, shared dev machine)
+
+| Corpus | Retriever | Chunks | Index (s) | Query p50 (ms) | Query p95 (ms) | Queries/s |
+|---|---|---:|---:|---:|---:|---:|
+| synthetic | tfidf | 13 | 0.026 | 1.16 | 1.63 | 789 |
+| synthetic | bm25 | 13 | 0.003 | 0.06 | 0.08 | 17,166 |
+| synthetic | hybrid | 13 | 0.027 | 1.50 | 7.69 | 490 |
+| edgar | tfidf | 248 | 0.329 | 1.54 | 2.92 | 579 |
+| edgar | bm25 | 248 | 0.397 | 0.08 | 0.11 | 12,391 |
+| edgar | hybrid | 248 | 0.979 | 8.39 | 17.68 | 124 |
+
+BM25's inverted index is one to two orders of magnitude faster per query than
+TF-IDF cosine over the full chunk matrix at this scale; hybrid pays both
+costs plus fusion. Replicated-chunk scaling (500 → 5,000 chunks, EDGAR text
+duplicated): BM25 median query latency grows 0.12 → 0.96 ms, TF-IDF
+13.8 → 89.0 ms, hybrid 2.4 → 22.5 ms (noisy shared-machine timings; see
+`results/summary.md`).
+
+![Latency scaling](results/figures/latency_scaling.svg)
+
+## Running locally
 
 ```bash
 pip install -r requirements.txt
+pip install -r requirements-dev.txt   # tests + figures
+
+# Ask questions (synthetic or EDGAR corpus, any retriever/chunking)
+PYTHONPATH=src python -m finrag query "What was the CET1 ratio at year-end?" \
+    --corpus data/sample --retriever hybrid --chunking section
+PYTHONPATH=src python -m finrag query \
+    "How does Travelers describe catastrophe risk from hurricanes and wildfires?" \
+    --corpus data/edgar --retriever hybrid --chunking section
+
+# Retrieval metrics for one configuration
+PYTHONPATH=src python -m finrag evaluate --corpus data/edgar \
+    --queries data/eval/queries_edgar.json --retriever bm25
+
+# Full evaluation grid + abstention sweeps + benchmarks + figures
 python scripts/run_evaluation.py
-uvicorn app.main:app --reload   # then POST /query {"question": "..."}
+
+# Refresh / extend the public EDGAR corpus (network access to sec.gov)
+python scripts/download_edgar.py --companies TRV AFL MET ALL
+
+# Tests (38 tests, offline; EDGAR parsing tested on fixtures)
+python -m pytest tests -q
+
+# API service (FINRAG_RETRIEVER / FINRAG_CHUNKING select the configuration)
+uvicorn app.main:app --reload
 docker build -t financial-document-rag . && docker run -p 8000:8000 financial-document-rag
 ```
 
-No external API keys are required: generation is extractive by default, and a hosted LLM can be substituted through the `AnswerBackend` interface in `src/finrag/generation.py`, paired with the groundedness checker.
+## Limitations
+
+- **Demonstration scale.** Four filing excerpts (~160 KB) and a 10 KB synthetic
+  corpus are not production document volumes; Recall@5 saturates and several
+  comparisons (notably retriever choice on the synthetic corpus) cannot be
+  separated at this size. Metrics describe these corpora, not production
+  retrieval quality.
+- **Lexical retrieval only.** TF-IDF/BM25 miss semantic matches; a dense
+  encoder can replace any retriever behind the same `fit`/`search` interface.
+  Hybrid RRF did not beat its best component here and its scores cannot drive
+  abstention without calibration.
+- **Extractive generation** guarantees citation support but cannot synthesize
+  across passages; an LLM backend can be substituted via `AnswerBackend`,
+  paired with the groundedness checker. Groundedness = 1.0 is a property of
+  the extractive design, not evidence about LLM hallucination.
+- **Excerpt truncation.** EDGAR sections are truncated to 20,000 prose
+  characters and tables are dropped, so numeric-schedule questions are out of
+  scope; questions were labeled against the excerpts as committed.
+- **Hand-labeled queries** (60 answerable total) written by the author against
+  known sections; no inter-annotator agreement, and EDGAR questions name the
+  company, making document-level retrieval easier than anonymous queries.
+- **Latency numbers** come from a shared development machine and are
+  comparative only.
 
 ## Status
 
-Implemented and tested: ingestion, redaction, chunking, TF-IDF retrieval, grounded cited answers with abstention, groundedness verification, retrieval evaluation, FastAPI backend, and Docker deployment. The corpus and all institutions in it are synthetic.
-
-## Limitations
-
-- Demonstration scale: public/synthetic corpus, not production document volumes.
-- TF-IDF retrieval is lexical; dense embeddings would improve semantic recall and can replace `TfidfIndex` behind the same interface.
-- Extractive generation guarantees citation support but cannot synthesize across passages the way an LLM backend could; the groundedness checker exists to police that trade-off.
+Implemented and tested (38 tests): ingestion with redaction, three chunking
+strategies, TF-IDF/BM25/hybrid retrieval, grounded cited answers with
+abstention, groundedness verification, document- and section-level retrieval
+evaluation, abstention sweeps, latency benchmarks, SEC EDGAR corpus
+downloader, CLI, FastAPI backend, and Docker deployment.

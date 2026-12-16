@@ -1,138 +1,1715 @@
 {
-  "corpus": {
-    "documents": 6,
-    "chunks": 13
-  },
-  "redactions_at_ingestion": {
-    "email": 1,
-    "payment_card": 1,
-    "account_number": 1
-  },
-  "retrieval": {
-    "n_queries": 13,
-    "recall_at_k": {
-      "1": 0.9615,
-      "3": 1.0,
-      "5": 1.0
+  "corpora": {
+    "synthetic": {
+      "label": "Synthetic corpus (fictional institutions)",
+      "provenance": "synthetic",
+      "documents": 6,
+      "document_chars": 10138,
+      "redactions_at_ingestion": {
+        "payment_card": 1,
+        "email": 1,
+        "account_number": 1
+      },
+      "queries": {
+        "answerable": 36,
+        "unanswerable": 8
+      },
+      "grid": {
+        "fixed": {
+          "n_chunks": 13,
+          "mean_chunk_chars": 793.2,
+          "retrievers": {
+            "tfidf": {
+              "document": {
+                "n_queries": 36,
+                "n_unanswerable": 8,
+                "recall_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "precision_at_k": {
+                  "1": 1.0,
+                  "3": 0.3333,
+                  "5": 0.2,
+                  "10": 0.1
+                },
+                "hit_rate_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "ndcg_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "mean_reciprocal_rank": 1.0,
+                "mean_top1_score": 0.2696
+              },
+              "section": {
+                "n_queries": 36,
+                "n_unanswerable": 8,
+                "recall_at_k": {
+                  "1": 0.75,
+                  "3": 0.8056,
+                  "5": 0.8056,
+                  "10": 0.8056
+                },
+                "precision_at_k": {
+                  "1": 0.75,
+                  "3": 0.2685,
+                  "5": 0.1611,
+                  "10": 0.0806
+                },
+                "hit_rate_at_k": {
+                  "1": 0.75,
+                  "3": 0.8056,
+                  "5": 0.8056,
+                  "10": 0.8056
+                },
+                "ndcg_at_k": {
+                  "1": 0.75,
+                  "3": 0.7851,
+                  "5": 0.7851,
+                  "10": 0.7851
+                },
+                "mean_reciprocal_rank": 0.7778,
+                "mean_top1_score": 0.2696
+              }
+            },
+            "bm25": {
+              "document": {
+                "n_queries": 36,
+                "n_unanswerable": 8,
+                "recall_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "precision_at_k": {
+                  "1": 1.0,
+                  "3": 0.3333,
+                  "5": 0.2,
+                  "10": 0.1
+                },
+                "hit_rate_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "ndcg_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "mean_reciprocal_rank": 1.0,
+                "mean_top1_score": 10.9222
+              },
+              "section": {
+                "n_queries": 36,
+                "n_unanswerable": 8,
+                "recall_at_k": {
+                  "1": 0.75,
+                  "3": 0.8056,
+                  "5": 0.8056,
+                  "10": 0.8056
+                },
+                "precision_at_k": {
+                  "1": 0.75,
+                  "3": 0.2685,
+                  "5": 0.1611,
+                  "10": 0.0806
+                },
+                "hit_rate_at_k": {
+                  "1": 0.75,
+                  "3": 0.8056,
+                  "5": 0.8056,
+                  "10": 0.8056
+                },
+                "ndcg_at_k": {
+                  "1": 0.75,
+                  "3": 0.7851,
+                  "5": 0.7851,
+                  "10": 0.7851
+                },
+                "mean_reciprocal_rank": 0.7778,
+                "mean_top1_score": 10.9222
+              }
+            },
+            "hybrid": {
+              "document": {
+                "n_queries": 36,
+                "n_unanswerable": 8,
+                "recall_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "precision_at_k": {
+                  "1": 1.0,
+                  "3": 0.3333,
+                  "5": 0.2,
+                  "10": 0.1
+                },
+                "hit_rate_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "ndcg_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "mean_reciprocal_rank": 1.0,
+                "mean_top1_score": 1.0
+              },
+              "section": {
+                "n_queries": 36,
+                "n_unanswerable": 8,
+                "recall_at_k": {
+                  "1": 0.75,
+                  "3": 0.8056,
+                  "5": 0.8056,
+                  "10": 0.8056
+                },
+                "precision_at_k": {
+                  "1": 0.75,
+                  "3": 0.2685,
+                  "5": 0.1611,
+                  "10": 0.0806
+                },
+                "hit_rate_at_k": {
+                  "1": 0.75,
+                  "3": 0.8056,
+                  "5": 0.8056,
+                  "10": 0.8056
+                },
+                "ndcg_at_k": {
+                  "1": 0.75,
+                  "3": 0.7851,
+                  "5": 0.7851,
+                  "10": 0.7851
+                },
+                "mean_reciprocal_rank": 0.7778,
+                "mean_top1_score": 1.0
+              }
+            }
+          }
+        },
+        "sentence": {
+          "n_chunks": 13,
+          "mean_chunk_chars": 773.4,
+          "retrievers": {
+            "tfidf": {
+              "document": {
+                "n_queries": 36,
+                "n_unanswerable": 8,
+                "recall_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "precision_at_k": {
+                  "1": 1.0,
+                  "3": 0.3333,
+                  "5": 0.2,
+                  "10": 0.1
+                },
+                "hit_rate_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "ndcg_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "mean_reciprocal_rank": 1.0,
+                "mean_top1_score": 0.2744
+              },
+              "section": {
+                "n_queries": 36,
+                "n_unanswerable": 8,
+                "recall_at_k": {
+                  "1": 0.7778,
+                  "3": 0.8056,
+                  "5": 0.8056,
+                  "10": 0.8056
+                },
+                "precision_at_k": {
+                  "1": 0.7778,
+                  "3": 0.2685,
+                  "5": 0.1611,
+                  "10": 0.0806
+                },
+                "hit_rate_at_k": {
+                  "1": 0.7778,
+                  "3": 0.8056,
+                  "5": 0.8056,
+                  "10": 0.8056
+                },
+                "ndcg_at_k": {
+                  "1": 0.7778,
+                  "3": 0.7953,
+                  "5": 0.7953,
+                  "10": 0.7953
+                },
+                "mean_reciprocal_rank": 0.7917,
+                "mean_top1_score": 0.2744
+              }
+            },
+            "bm25": {
+              "document": {
+                "n_queries": 36,
+                "n_unanswerable": 8,
+                "recall_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "precision_at_k": {
+                  "1": 1.0,
+                  "3": 0.3333,
+                  "5": 0.2,
+                  "10": 0.1
+                },
+                "hit_rate_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "ndcg_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "mean_reciprocal_rank": 1.0,
+                "mean_top1_score": 11.0395
+              },
+              "section": {
+                "n_queries": 36,
+                "n_unanswerable": 8,
+                "recall_at_k": {
+                  "1": 0.7778,
+                  "3": 0.8056,
+                  "5": 0.8056,
+                  "10": 0.8056
+                },
+                "precision_at_k": {
+                  "1": 0.7778,
+                  "3": 0.2685,
+                  "5": 0.1611,
+                  "10": 0.0806
+                },
+                "hit_rate_at_k": {
+                  "1": 0.7778,
+                  "3": 0.8056,
+                  "5": 0.8056,
+                  "10": 0.8056
+                },
+                "ndcg_at_k": {
+                  "1": 0.7778,
+                  "3": 0.7953,
+                  "5": 0.7953,
+                  "10": 0.7953
+                },
+                "mean_reciprocal_rank": 0.7917,
+                "mean_top1_score": 11.0395
+              }
+            },
+            "hybrid": {
+              "document": {
+                "n_queries": 36,
+                "n_unanswerable": 8,
+                "recall_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "precision_at_k": {
+                  "1": 1.0,
+                  "3": 0.3333,
+                  "5": 0.2,
+                  "10": 0.1
+                },
+                "hit_rate_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "ndcg_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "mean_reciprocal_rank": 1.0,
+                "mean_top1_score": 1.0
+              },
+              "section": {
+                "n_queries": 36,
+                "n_unanswerable": 8,
+                "recall_at_k": {
+                  "1": 0.7778,
+                  "3": 0.8056,
+                  "5": 0.8056,
+                  "10": 0.8056
+                },
+                "precision_at_k": {
+                  "1": 0.7778,
+                  "3": 0.2685,
+                  "5": 0.1611,
+                  "10": 0.0806
+                },
+                "hit_rate_at_k": {
+                  "1": 0.7778,
+                  "3": 0.8056,
+                  "5": 0.8056,
+                  "10": 0.8056
+                },
+                "ndcg_at_k": {
+                  "1": 0.7778,
+                  "3": 0.7953,
+                  "5": 0.7953,
+                  "10": 0.7953
+                },
+                "mean_reciprocal_rank": 0.7917,
+                "mean_top1_score": 1.0
+              }
+            }
+          }
+        },
+        "section": {
+          "n_chunks": 24,
+          "mean_chunk_chars": 401.7,
+          "retrievers": {
+            "tfidf": {
+              "document": {
+                "n_queries": 36,
+                "n_unanswerable": 8,
+                "recall_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "precision_at_k": {
+                  "1": 1.0,
+                  "3": 0.3333,
+                  "5": 0.2,
+                  "10": 0.1
+                },
+                "hit_rate_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "ndcg_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "mean_reciprocal_rank": 1.0,
+                "mean_top1_score": 0.3291
+              },
+              "section": {
+                "n_queries": 36,
+                "n_unanswerable": 8,
+                "recall_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "precision_at_k": {
+                  "1": 1.0,
+                  "3": 0.3333,
+                  "5": 0.2,
+                  "10": 0.1
+                },
+                "hit_rate_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "ndcg_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "mean_reciprocal_rank": 1.0,
+                "mean_top1_score": 0.3291
+              }
+            },
+            "bm25": {
+              "document": {
+                "n_queries": 36,
+                "n_unanswerable": 8,
+                "recall_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "precision_at_k": {
+                  "1": 1.0,
+                  "3": 0.3333,
+                  "5": 0.2,
+                  "10": 0.1
+                },
+                "hit_rate_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "ndcg_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "mean_reciprocal_rank": 1.0,
+                "mean_top1_score": 13.8941
+              },
+              "section": {
+                "n_queries": 36,
+                "n_unanswerable": 8,
+                "recall_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "precision_at_k": {
+                  "1": 1.0,
+                  "3": 0.3333,
+                  "5": 0.2,
+                  "10": 0.1
+                },
+                "hit_rate_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "ndcg_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "mean_reciprocal_rank": 1.0,
+                "mean_top1_score": 13.8941
+              }
+            },
+            "hybrid": {
+              "document": {
+                "n_queries": 36,
+                "n_unanswerable": 8,
+                "recall_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "precision_at_k": {
+                  "1": 1.0,
+                  "3": 0.3333,
+                  "5": 0.2,
+                  "10": 0.1
+                },
+                "hit_rate_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "ndcg_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "mean_reciprocal_rank": 1.0,
+                "mean_top1_score": 1.0
+              },
+              "section": {
+                "n_queries": 36,
+                "n_unanswerable": 8,
+                "recall_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "precision_at_k": {
+                  "1": 1.0,
+                  "3": 0.3333,
+                  "5": 0.2,
+                  "10": 0.1
+                },
+                "hit_rate_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "ndcg_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "mean_reciprocal_rank": 1.0,
+                "mean_top1_score": 1.0
+              }
+            }
+          }
+        }
+      },
+      "abstention": {
+        "tfidf": [
+          {
+            "threshold": 0.0,
+            "coverage": 1.0,
+            "accuracy_answered": 0.8056,
+            "unanswerable_abstention_rate": 0.125,
+            "n_answered": 36
+          },
+          {
+            "threshold": 0.1567,
+            "coverage": 0.9722,
+            "accuracy_answered": 0.8,
+            "unanswerable_abstention_rate": 0.375,
+            "n_answered": 35
+          },
+          {
+            "threshold": 0.2047,
+            "coverage": 0.8611,
+            "accuracy_answered": 0.8387,
+            "unanswerable_abstention_rate": 0.75,
+            "n_answered": 31
+          },
+          {
+            "threshold": 0.2365,
+            "coverage": 0.75,
+            "accuracy_answered": 0.8148,
+            "unanswerable_abstention_rate": 1.0,
+            "n_answered": 27
+          },
+          {
+            "threshold": 0.2636,
+            "coverage": 0.5556,
+            "accuracy_answered": 0.85,
+            "unanswerable_abstention_rate": 1.0,
+            "n_answered": 20
+          },
+          {
+            "threshold": 0.2838,
+            "coverage": 0.3889,
+            "accuracy_answered": 0.9286,
+            "unanswerable_abstention_rate": 1.0,
+            "n_answered": 14
+          },
+          {
+            "threshold": 0.3247,
+            "coverage": 0.1944,
+            "accuracy_answered": 1.0,
+            "unanswerable_abstention_rate": 1.0,
+            "n_answered": 7
+          },
+          {
+            "threshold": 0.3559,
+            "coverage": 0.0833,
+            "accuracy_answered": 1.0,
+            "unanswerable_abstention_rate": 1.0,
+            "n_answered": 3
+          },
+          {
+            "threshold": 0.5075,
+            "coverage": 0.0,
+            "accuracy_answered": 0.0,
+            "unanswerable_abstention_rate": 1.0,
+            "n_answered": 0
+          }
+        ],
+        "bm25": [
+          {
+            "threshold": 0.0,
+            "coverage": 1.0,
+            "accuracy_answered": 0.8056,
+            "unanswerable_abstention_rate": 0.125,
+            "n_answered": 36
+          },
+          {
+            "threshold": 4.492,
+            "coverage": 1.0,
+            "accuracy_answered": 0.8056,
+            "unanswerable_abstention_rate": 0.5,
+            "n_answered": 36
+          },
+          {
+            "threshold": 6.7729,
+            "coverage": 0.8889,
+            "accuracy_answered": 0.8438,
+            "unanswerable_abstention_rate": 0.75,
+            "n_answered": 32
+          },
+          {
+            "threshold": 8.756,
+            "coverage": 0.75,
+            "accuracy_answered": 0.8889,
+            "unanswerable_abstention_rate": 1.0,
+            "n_answered": 27
+          },
+          {
+            "threshold": 11.2803,
+            "coverage": 0.5556,
+            "accuracy_answered": 0.9,
+            "unanswerable_abstention_rate": 1.0,
+            "n_answered": 20
+          },
+          {
+            "threshold": 12.0814,
+            "coverage": 0.3889,
+            "accuracy_answered": 0.8571,
+            "unanswerable_abstention_rate": 1.0,
+            "n_answered": 14
+          },
+          {
+            "threshold": 13.7081,
+            "coverage": 0.1944,
+            "accuracy_answered": 0.8571,
+            "unanswerable_abstention_rate": 1.0,
+            "n_answered": 7
+          },
+          {
+            "threshold": 14.8021,
+            "coverage": 0.0833,
+            "accuracy_answered": 0.6667,
+            "unanswerable_abstention_rate": 1.0,
+            "n_answered": 3
+          },
+          {
+            "threshold": 21.6614,
+            "coverage": 0.0,
+            "accuracy_answered": 0.0,
+            "unanswerable_abstention_rate": 1.0,
+            "n_answered": 0
+          }
+        ],
+        "hybrid": [
+          {
+            "threshold": 0.0,
+            "coverage": 1.0,
+            "accuracy_answered": 0.8056,
+            "unanswerable_abstention_rate": 0.125,
+            "n_answered": 36
+          },
+          {
+            "threshold": 1.0,
+            "coverage": 1.0,
+            "accuracy_answered": 0.8056,
+            "unanswerable_abstention_rate": 0.25,
+            "n_answered": 36
+          },
+          {
+            "threshold": 1.01,
+            "coverage": 0.0,
+            "accuracy_answered": 0.0,
+            "unanswerable_abstention_rate": 1.0,
+            "n_answered": 0
+          }
+        ]
+      },
+      "end_to_end_default_tfidf_sentence": {
+        "mean_groundedness": 1.0,
+        "abstentions_answerable": 0,
+        "abstentions_unanswerable": 1,
+        "citation_accuracy_answered": 1.0,
+        "examples": [
+          {
+            "question": "What was the CET1 ratio at year-end and what target range does management use?",
+            "answer": "Management targets a CET1 ratio between 11.0 and 12.0 percent through the cycle, balancing capital return against stress-loss absorption capacity. [meridian-bancorp-capital-liquidity] The risk-based capital ratio of the lead insurance subsidiary was 412 percent at year-end. [northgate-annuity-reserving] At December 31, 2025, Meridian Bancorp reported a Common Equity Tier 1 (CET1) ratio of 11.8 percent, compared with 11.2 percent at December 31, 2024. [meridian-bancorp-capital-liquidity] Total risk-weighted assets were $48.6 billion at year-end. [meridian-bancorp-capital-liquidity]",
+            "citations": [
+              "meridian-bancorp-capital-liquidity",
+              "northgate-annuity-reserving"
+            ]
+          },
+          {
+            "question": "How large were high-quality liquid assets and the liquidity coverage ratio?",
+            "answer": "High-quality liquid assets totaled $9.7 billion, consisting primarily of U.S. [meridian-bancorp-capital-liquidity] The liquidity coverage ratio averaged 124 percent during the fourth quarter of 2025, comfortably above the 100 percent regulatory minimum. [meridian-bancorp-capital-liquidity]",
+            "citations": [
+              "meridian-bancorp-capital-liquidity"
+            ]
+          },
+          {
+            "question": "What share of deposits was uninsured?",
+            "answer": "Uninsured deposits represented 31 percent of total deposits, down from 36 percent a year earlier, reflecting growth in insured retail balances and reciprocal deposit placements. [meridian-bancorp-capital-liquidity]",
+            "citations": [
+              "meridian-bancorp-capital-liquidity"
+            ]
+          }
+        ]
+      },
+      "benchmarks": {
+        "tfidf": {
+          "retriever": "tfidf",
+          "n_chunks": 13,
+          "index_seconds": 0.02588179899998977,
+          "query_mean_ms": 1.2671151591183099,
+          "query_p50_ms": 1.1612499999955617,
+          "query_p95_ms": 1.6281390001040563,
+          "queries_per_second": 789.1942518435536
+        },
+        "bm25": {
+          "retriever": "bm25",
+          "n_chunks": 13,
+          "index_seconds": 0.002700626999967426,
+          "query_mean_ms": 0.05825481817758125,
+          "query_p50_ms": 0.059709999959522975,
+          "query_p95_ms": 0.07981999988260213,
+          "queries_per_second": 17165.9620831988
+        },
+        "hybrid": {
+          "retriever": "hybrid",
+          "n_chunks": 13,
+          "index_seconds": 0.027009038999949553,
+          "query_mean_ms": 2.0406990454582474,
+          "query_p50_ms": 1.5018209999198007,
+          "query_p95_ms": 7.694578999917212,
+          "queries_per_second": 490.0281608038121
+        }
+      }
     },
-    "mean_reciprocal_rank": 1.0,
-    "mean_top1_score": 0.2635
-  },
-  "generation": {
-    "mean_groundedness": 1.0,
-    "abstentions": 0
-  },
-  "examples": [
-    {
-      "question": "What was the CET1 ratio at year-end and what target range does management use?",
-      "answer": "Management targets a CET1 ratio between 11.0 and 12.0 percent through the cycle, balancing capital return against stress-loss absorption capacity. [meridian-bancorp-capital-liquidity] The risk-based capital ratio of the lead insurance subsidiary was 412 percent at year-end. [northgate-annuity-reserving] At December 31, 2025, Meridian Bancorp reported a Common Equity Tier 1 (CET1) ratio of 11.8 percent, compared with 11.2 percent at December 31, 2024. [meridian-bancorp-capital-liquidity] Total risk-weighted assets were $48.6 billion at year-end. [meridian-bancorp-capital-liquidity]",
-      "citations": [
-        "meridian-bancorp-capital-liquidity",
-        "northgate-annuity-reserving"
-      ],
-      "groundedness": 1.0
-    },
-    {
-      "question": "How large were high-quality liquid assets and the liquidity coverage ratio?",
-      "answer": "High-quality liquid assets totaled $9.7 billion, consisting primarily of U.S. [meridian-bancorp-capital-liquidity] The liquidity coverage ratio averaged 124 percent during the fourth quarter of 2025, comfortably above the 100 percent regulatory minimum. [meridian-bancorp-capital-liquidity]",
-      "citations": [
-        "meridian-bancorp-capital-liquidity"
-      ],
-      "groundedness": 1.0
-    },
-    {
-      "question": "What share of deposits was uninsured?",
-      "answer": "Uninsured deposits represented 31 percent of total deposits, down from 36 percent a year earlier, reflecting growth in insured retail balances and reciprocal deposit placements. [meridian-bancorp-capital-liquidity]",
-      "citations": [
-        "meridian-bancorp-capital-liquidity"
-      ],
-      "groundedness": 1.0
-    },
-    {
-      "question": "What were fourth-quarter net income and net interest margin?",
-      "answer": "Net interest income rose to $486 million as loan growth and disciplined deposit pricing widened the net interest margin to 3.12 percent from 3.04 percent in the prior quarter. [meridian-bancorp-earnings-note] Meridian Bancorp reported fourth-quarter 2025 net income of $118 million, or $0.94 per diluted share, compared with $102 million in the third quarter. [meridian-bancorp-earnings-note] Under an instantaneous parallel increase of 100 basis points, projected twelve-month net interest income increases by 2.1 percent, reflecting the asset-sensitive balance sheet position. [meridian-bancorp-treasury-irr] Under a parallel decrease of 100 basis points, net interest income declines by 3.4 percent, as deposit repricing floors limit funding-cost relief. [meridian-bancorp-treasury-irr]",
-      "citations": [
-        "meridian-bancorp-earnings-note",
-        "meridian-bancorp-treasury-irr"
-      ],
-      "groundedness": 1.0
-    },
-    {
-      "question": "How much was the provision for credit losses in the fourth quarter?",
-      "answer": "The provision for credit losses was $38 million in the quarter, compared with $44 million in the third quarter. [meridian-bancorp-earnings-note] The allowance for credit losses stood at 1.24 percent of total loans at quarter-end. [meridian-bancorp-earnings-note] Meridian Bancorp reported fourth-quarter 2025 net income of $118 million, or $0.94 per diluted share, compared with $102 million in the third quarter. [meridian-bancorp-earnings-note] The bank placed $96 million of loans on nonaccrual status during the fourth quarter, primarily two office properties in secondary markets. [meridian-bancorp-credit-risk]",
-      "citations": [
-        "meridian-bancorp-earnings-note",
-        "meridian-bancorp-credit-risk"
-      ],
-      "groundedness": 1.0
-    },
-    {
-      "question": "What percentage of loans were nonperforming and which segment is monitored most closely?",
-      "answer": "Office-sector commercial real estate exposure was $1.9 billion, or 4.4 percent of total loans, and remains the portfolio segment under closest monitoring. [meridian-bancorp-credit-risk] Nonperforming loans were 0.62 percent of total loans at year-end, compared with 0.58 percent a year earlier. [meridian-bancorp-credit-risk]",
-      "citations": [
-        "meridian-bancorp-credit-risk"
-      ],
-      "groundedness": 1.0
-    },
-    {
-      "question": "How is the allowance for credit losses estimated under CECL?",
-      "answer": "The allowance for credit losses is estimated under the current expected credit losses (CECL) framework using discounted cash flow and loss-rate models segmented by loan class. [meridian-bancorp-credit-risk] The allowance for credit losses stood at 1.24 percent of total loans at quarter-end. [meridian-bancorp-earnings-note] The provision for credit losses was $38 million in the quarter, compared with $44 million in the third quarter. [meridian-bancorp-earnings-note]",
-      "citations": [
-        "meridian-bancorp-credit-risk",
-        "meridian-bancorp-earnings-note"
-      ],
-      "groundedness": 1.0
-    },
-    {
-      "question": "What happens to net interest income if rates rise by 100 basis points?",
-      "answer": "Under an instantaneous parallel increase of 100 basis points, projected twelve-month net interest income increases by 2.1 percent, reflecting the asset-sensitive balance sheet position. [meridian-bancorp-treasury-irr] Under a parallel decrease of 100 basis points, net interest income declines by 3.4 percent, as deposit repricing floors limit funding-cost relief. [meridian-bancorp-treasury-irr] Net interest income rose to $486 million as loan growth and disciplined deposit pricing widened the net interest margin to 3.12 percent from 3.04 percent in the prior quarter. [meridian-bancorp-earnings-note] A 100-basis-point parallel increase in discount rates would reduce the liability for future policy benefits by approximately $168 million. [northgate-annuity-reserving]",
-      "citations": [
-        "meridian-bancorp-treasury-irr",
-        "meridian-bancorp-earnings-note",
-        "northgate-annuity-reserving"
-      ],
-      "groundedness": 1.0
-    },
-    {
-      "question": "What is the duration of the available-for-sale securities portfolio and its unrealized losses?",
-      "answer": "The available-for-sale securities portfolio had a fair value of $8.9 billion and a weighted-average duration of 3.6 years. [meridian-bancorp-treasury-irr] Unrealized losses on available-for-sale securities were $214 million before tax at year-end, narrowing from $301 million a year earlier as intermediate Treasury yields declined. [meridian-bancorp-treasury-irr]",
-      "citations": [
-        "meridian-bancorp-treasury-irr"
-      ],
-      "groundedness": 1.0
-    },
-    {
-      "question": "How does the bank prevent payment fraud and handle high-risk wires?",
-      "answer": "The bank operates real-time transaction monitoring for card, ACH, and wire payments, combining rules-based controls with machine learning models that score transactions for fraud risk. [meridian-bancorp-operational-risk] Transactions flagged as high risk are held for analyst review, and customers receive out-of-band verification requests before high-value wires are released. [meridian-bancorp-operational-risk] Fraud and credit models are inventoried in the bank's model risk management system and validated independently of the development teams. [meridian-bancorp-operational-risk] In 2025 the bank prevented an estimated $27 million in attempted fraud losses. [meridian-bancorp-operational-risk]",
-      "citations": [
-        "meridian-bancorp-operational-risk"
-      ],
-      "groundedness": 1.0
-    },
-    {
-      "question": "How are fraud and credit models validated under model risk management?",
-      "answer": "Fraud and credit models are inventoried in the bank's model risk management system and validated independently of the development teams. [meridian-bancorp-operational-risk] The allowance for credit losses is estimated under the current expected credit losses (CECL) framework using discounted cash flow and loss-rate models segmented by loan class. [meridian-bancorp-credit-risk] The bank operates real-time transaction monitoring for card, ACH, and wire payments, combining rules-based controls with machine learning models that score transactions for fraud risk. [meridian-bancorp-operational-risk] Material model changes require approval from the Model Risk Committee before production deployment. [meridian-bancorp-operational-risk]",
-      "citations": [
-        "meridian-bancorp-operational-risk",
-        "meridian-bancorp-credit-risk"
-      ],
-      "groundedness": 1.0
-    },
-    {
-      "question": "What spread did the annuity portfolio earn and what was the average credited rate?",
-      "answer": "The average credited rate was 4.35 percent, and the portfolio earned rate on invested assets supporting annuity reserves was 4.92 percent, producing a spread of 57 basis points before expenses and option costs. [northgate-annuity-reserving]",
-      "citations": [
-        "northgate-annuity-reserving"
-      ],
-      "groundedness": 1.0
-    },
-    {
-      "question": "How sensitive are annuity reserves to a change in discount rates?",
-      "answer": "Annuity reserves are calculated under the long-duration targeted improvements accounting standard, using locked-in discount rates for the liability for future policy benefits and current market rates for market risk benefits. [northgate-annuity-reserving] The average credited rate was 4.35 percent, and the portfolio earned rate on invested assets supporting annuity reserves was 4.92 percent, producing a spread of 57 basis points before expenses and option costs. [northgate-annuity-reserving] A 100-basis-point parallel increase in discount rates would reduce the liability for future policy benefits by approximately $168 million. [northgate-annuity-reserving]",
-      "citations": [
-        "northgate-annuity-reserving"
-      ],
-      "groundedness": 1.0
+    "edgar": {
+      "label": "SEC EDGAR 10-K excerpts (TRV, AFL, MET, ALL; FY2025)",
+      "provenance": "public SEC filings (see data/edgar/manifest.json)",
+      "documents": 4,
+      "document_chars": 159481,
+      "redactions_at_ingestion": {},
+      "queries": {
+        "answerable": 24,
+        "unanswerable": 6
+      },
+      "grid": {
+        "fixed": {
+          "n_chunks": 212,
+          "mean_chunk_chars": 888.7,
+          "retrievers": {
+            "tfidf": {
+              "document": {
+                "n_queries": 24,
+                "n_unanswerable": 6,
+                "recall_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "precision_at_k": {
+                  "1": 1.0,
+                  "3": 0.3333,
+                  "5": 0.2,
+                  "10": 0.1
+                },
+                "hit_rate_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "ndcg_at_k": {
+                  "1": 1.0,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "mean_reciprocal_rank": 1.0,
+                "mean_top1_score": 0.2113
+              },
+              "section": {
+                "n_queries": 24,
+                "n_unanswerable": 6,
+                "recall_at_k": {
+                  "1": 0.875,
+                  "3": 0.9583,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "precision_at_k": {
+                  "1": 0.875,
+                  "3": 0.3194,
+                  "5": 0.2,
+                  "10": 0.1
+                },
+                "hit_rate_at_k": {
+                  "1": 0.875,
+                  "3": 0.9583,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "ndcg_at_k": {
+                  "1": 0.875,
+                  "3": 0.9276,
+                  "5": 0.9437,
+                  "10": 0.9437
+                },
+                "mean_reciprocal_rank": 0.925,
+                "mean_top1_score": 0.2113
+              }
+            },
+            "bm25": {
+              "document": {
+                "n_queries": 24,
+                "n_unanswerable": 6,
+                "recall_at_k": {
+                  "1": 0.875,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "precision_at_k": {
+                  "1": 0.875,
+                  "3": 0.3333,
+                  "5": 0.2,
+                  "10": 0.1
+                },
+                "hit_rate_at_k": {
+                  "1": 0.875,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "ndcg_at_k": {
+                  "1": 0.875,
+                  "3": 0.9539,
+                  "5": 0.9539,
+                  "10": 0.9539
+                },
+                "mean_reciprocal_rank": 0.9375,
+                "mean_top1_score": 18.5282
+              },
+              "section": {
+                "n_queries": 24,
+                "n_unanswerable": 6,
+                "recall_at_k": {
+                  "1": 0.8333,
+                  "3": 0.9583,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "precision_at_k": {
+                  "1": 0.8333,
+                  "3": 0.3194,
+                  "5": 0.2,
+                  "10": 0.1
+                },
+                "hit_rate_at_k": {
+                  "1": 0.8333,
+                  "3": 0.9583,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "ndcg_at_k": {
+                  "1": 0.8333,
+                  "3": 0.9122,
+                  "5": 0.9301,
+                  "10": 0.9301
+                },
+                "mean_reciprocal_rank": 0.9062,
+                "mean_top1_score": 18.5282
+              }
+            },
+            "hybrid": {
+              "document": {
+                "n_queries": 24,
+                "n_unanswerable": 6,
+                "recall_at_k": {
+                  "1": 0.9583,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "precision_at_k": {
+                  "1": 0.9583,
+                  "3": 0.3333,
+                  "5": 0.2,
+                  "10": 0.1
+                },
+                "hit_rate_at_k": {
+                  "1": 0.9583,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "ndcg_at_k": {
+                  "1": 0.9583,
+                  "3": 0.9846,
+                  "5": 0.9846,
+                  "10": 0.9846
+                },
+                "mean_reciprocal_rank": 0.9792,
+                "mean_top1_score": 0.9947
+              },
+              "section": {
+                "n_queries": 24,
+                "n_unanswerable": 6,
+                "recall_at_k": {
+                  "1": 0.8333,
+                  "3": 0.9583,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "precision_at_k": {
+                  "1": 0.8333,
+                  "3": 0.3194,
+                  "5": 0.2,
+                  "10": 0.1
+                },
+                "hit_rate_at_k": {
+                  "1": 0.8333,
+                  "3": 0.9583,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "ndcg_at_k": {
+                  "1": 0.8333,
+                  "3": 0.9122,
+                  "5": 0.9301,
+                  "10": 0.9301
+                },
+                "mean_reciprocal_rank": 0.9062,
+                "mean_top1_score": 0.9947
+              }
+            }
+          }
+        },
+        "sentence": {
+          "n_chunks": 248,
+          "mean_chunk_chars": 798.2,
+          "retrievers": {
+            "tfidf": {
+              "document": {
+                "n_queries": 24,
+                "n_unanswerable": 6,
+                "recall_at_k": {
+                  "1": 0.9583,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "precision_at_k": {
+                  "1": 0.9583,
+                  "3": 0.3333,
+                  "5": 0.2,
+                  "10": 0.1
+                },
+                "hit_rate_at_k": {
+                  "1": 0.9583,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "ndcg_at_k": {
+                  "1": 0.9583,
+                  "3": 0.9846,
+                  "5": 0.9846,
+                  "10": 0.9846
+                },
+                "mean_reciprocal_rank": 0.9792,
+                "mean_top1_score": 0.221
+              },
+              "section": {
+                "n_queries": 24,
+                "n_unanswerable": 6,
+                "recall_at_k": {
+                  "1": 0.875,
+                  "3": 0.9583,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "precision_at_k": {
+                  "1": 0.875,
+                  "3": 0.3194,
+                  "5": 0.2,
+                  "10": 0.1
+                },
+                "hit_rate_at_k": {
+                  "1": 0.875,
+                  "3": 0.9583,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "ndcg_at_k": {
+                  "1": 0.875,
+                  "3": 0.9276,
+                  "5": 0.9437,
+                  "10": 0.9437
+                },
+                "mean_reciprocal_rank": 0.925,
+                "mean_top1_score": 0.221
+              }
+            },
+            "bm25": {
+              "document": {
+                "n_queries": 24,
+                "n_unanswerable": 6,
+                "recall_at_k": {
+                  "1": 0.9167,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "precision_at_k": {
+                  "1": 0.9167,
+                  "3": 0.3333,
+                  "5": 0.2,
+                  "10": 0.1
+                },
+                "hit_rate_at_k": {
+                  "1": 0.9167,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "ndcg_at_k": {
+                  "1": 0.9167,
+                  "3": 0.9692,
+                  "5": 0.9692,
+                  "10": 0.9692
+                },
+                "mean_reciprocal_rank": 0.9583,
+                "mean_top1_score": 19.5402
+              },
+              "section": {
+                "n_queries": 24,
+                "n_unanswerable": 6,
+                "recall_at_k": {
+                  "1": 0.7917,
+                  "3": 0.9583,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "precision_at_k": {
+                  "1": 0.7917,
+                  "3": 0.3194,
+                  "5": 0.2,
+                  "10": 0.1
+                },
+                "hit_rate_at_k": {
+                  "1": 0.7917,
+                  "3": 0.9583,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "ndcg_at_k": {
+                  "1": 0.7917,
+                  "3": 0.8968,
+                  "5": 0.9148,
+                  "10": 0.9148
+                },
+                "mean_reciprocal_rank": 0.8854,
+                "mean_top1_score": 19.5402
+              }
+            },
+            "hybrid": {
+              "document": {
+                "n_queries": 24,
+                "n_unanswerable": 6,
+                "recall_at_k": {
+                  "1": 0.9167,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "precision_at_k": {
+                  "1": 0.9167,
+                  "3": 0.3333,
+                  "5": 0.2,
+                  "10": 0.1
+                },
+                "hit_rate_at_k": {
+                  "1": 0.9167,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "ndcg_at_k": {
+                  "1": 0.9167,
+                  "3": 0.9692,
+                  "5": 0.9692,
+                  "10": 0.9692
+                },
+                "mean_reciprocal_rank": 0.9583,
+                "mean_top1_score": 0.997
+              },
+              "section": {
+                "n_queries": 24,
+                "n_unanswerable": 6,
+                "recall_at_k": {
+                  "1": 0.8333,
+                  "3": 0.9583,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "precision_at_k": {
+                  "1": 0.8333,
+                  "3": 0.3194,
+                  "5": 0.2,
+                  "10": 0.1
+                },
+                "hit_rate_at_k": {
+                  "1": 0.8333,
+                  "3": 0.9583,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "ndcg_at_k": {
+                  "1": 0.8333,
+                  "3": 0.9122,
+                  "5": 0.9301,
+                  "10": 0.9301
+                },
+                "mean_reciprocal_rank": 0.9062,
+                "mean_top1_score": 0.997
+              }
+            }
+          }
+        },
+        "section": {
+          "n_chunks": 264,
+          "mean_chunk_chars": 789.3,
+          "retrievers": {
+            "tfidf": {
+              "document": {
+                "n_queries": 24,
+                "n_unanswerable": 6,
+                "recall_at_k": {
+                  "1": 0.875,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "precision_at_k": {
+                  "1": 0.875,
+                  "3": 0.3333,
+                  "5": 0.2,
+                  "10": 0.1
+                },
+                "hit_rate_at_k": {
+                  "1": 0.875,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "ndcg_at_k": {
+                  "1": 0.875,
+                  "3": 0.9539,
+                  "5": 0.9539,
+                  "10": 0.9539
+                },
+                "mean_reciprocal_rank": 0.9375,
+                "mean_top1_score": 0.2277
+              },
+              "section": {
+                "n_queries": 24,
+                "n_unanswerable": 6,
+                "recall_at_k": {
+                  "1": 0.8333,
+                  "3": 0.9583,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "precision_at_k": {
+                  "1": 0.8333,
+                  "3": 0.3194,
+                  "5": 0.2,
+                  "10": 0.1
+                },
+                "hit_rate_at_k": {
+                  "1": 0.8333,
+                  "3": 0.9583,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "ndcg_at_k": {
+                  "1": 0.8333,
+                  "3": 0.9122,
+                  "5": 0.9283,
+                  "10": 0.9283
+                },
+                "mean_reciprocal_rank": 0.9042,
+                "mean_top1_score": 0.2277
+              }
+            },
+            "bm25": {
+              "document": {
+                "n_queries": 24,
+                "n_unanswerable": 6,
+                "recall_at_k": {
+                  "1": 0.9167,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "precision_at_k": {
+                  "1": 0.9167,
+                  "3": 0.3333,
+                  "5": 0.2,
+                  "10": 0.1
+                },
+                "hit_rate_at_k": {
+                  "1": 0.9167,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "ndcg_at_k": {
+                  "1": 0.9167,
+                  "3": 0.9692,
+                  "5": 0.9692,
+                  "10": 0.9692
+                },
+                "mean_reciprocal_rank": 0.9583,
+                "mean_top1_score": 19.2119
+              },
+              "section": {
+                "n_queries": 24,
+                "n_unanswerable": 6,
+                "recall_at_k": {
+                  "1": 0.8333,
+                  "3": 0.9583,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "precision_at_k": {
+                  "1": 0.8333,
+                  "3": 0.3194,
+                  "5": 0.2,
+                  "10": 0.1
+                },
+                "hit_rate_at_k": {
+                  "1": 0.8333,
+                  "3": 0.9583,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "ndcg_at_k": {
+                  "1": 0.8333,
+                  "3": 0.9122,
+                  "5": 0.9283,
+                  "10": 0.9283
+                },
+                "mean_reciprocal_rank": 0.9042,
+                "mean_top1_score": 19.2119
+              }
+            },
+            "hybrid": {
+              "document": {
+                "n_queries": 24,
+                "n_unanswerable": 6,
+                "recall_at_k": {
+                  "1": 0.875,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "precision_at_k": {
+                  "1": 0.875,
+                  "3": 0.3333,
+                  "5": 0.2,
+                  "10": 0.1
+                },
+                "hit_rate_at_k": {
+                  "1": 0.875,
+                  "3": 1.0,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "ndcg_at_k": {
+                  "1": 0.875,
+                  "3": 0.9539,
+                  "5": 0.9539,
+                  "10": 0.9539
+                },
+                "mean_reciprocal_rank": 0.9375,
+                "mean_top1_score": 0.995
+              },
+              "section": {
+                "n_queries": 24,
+                "n_unanswerable": 6,
+                "recall_at_k": {
+                  "1": 0.8333,
+                  "3": 0.9583,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "precision_at_k": {
+                  "1": 0.8333,
+                  "3": 0.3194,
+                  "5": 0.2,
+                  "10": 0.1
+                },
+                "hit_rate_at_k": {
+                  "1": 0.8333,
+                  "3": 0.9583,
+                  "5": 1.0,
+                  "10": 1.0
+                },
+                "ndcg_at_k": {
+                  "1": 0.8333,
+                  "3": 0.9122,
+                  "5": 0.9283,
+                  "10": 0.9283
+                },
+                "mean_reciprocal_rank": 0.9042,
+                "mean_top1_score": 0.995
+              }
+            }
+          }
+        }
+      },
+      "abstention": {
+        "tfidf": [
+          {
+            "threshold": 0.0,
+            "coverage": 1.0,
+            "accuracy_answered": 0.9583,
+            "unanswerable_abstention_rate": 0.1667,
+            "n_answered": 24
+          },
+          {
+            "threshold": 0.1011,
+            "coverage": 1.0,
+            "accuracy_answered": 0.9583,
+            "unanswerable_abstention_rate": 0.6667,
+            "n_answered": 24
+          },
+          {
+            "threshold": 0.1224,
+            "coverage": 0.9167,
+            "accuracy_answered": 0.9545,
+            "unanswerable_abstention_rate": 0.8333,
+            "n_answered": 22
+          },
+          {
+            "threshold": 0.1623,
+            "coverage": 0.7083,
+            "accuracy_answered": 0.9412,
+            "unanswerable_abstention_rate": 0.8333,
+            "n_answered": 17
+          },
+          {
+            "threshold": 0.1995,
+            "coverage": 0.5417,
+            "accuracy_answered": 0.9231,
+            "unanswerable_abstention_rate": 0.8333,
+            "n_answered": 13
+          },
+          {
+            "threshold": 0.2269,
+            "coverage": 0.375,
+            "accuracy_answered": 1.0,
+            "unanswerable_abstention_rate": 1.0,
+            "n_answered": 9
+          },
+          {
+            "threshold": 0.2813,
+            "coverage": 0.2083,
+            "accuracy_answered": 1.0,
+            "unanswerable_abstention_rate": 1.0,
+            "n_answered": 5
+          },
+          {
+            "threshold": 0.4366,
+            "coverage": 0.0833,
+            "accuracy_answered": 1.0,
+            "unanswerable_abstention_rate": 1.0,
+            "n_answered": 2
+          },
+          {
+            "threshold": 0.4556,
+            "coverage": 0.0,
+            "accuracy_answered": 0.0,
+            "unanswerable_abstention_rate": 1.0,
+            "n_answered": 0
+          }
+        ],
+        "bm25": [
+          {
+            "threshold": 0.0,
+            "coverage": 1.0,
+            "accuracy_answered": 0.9583,
+            "unanswerable_abstention_rate": 0.1667,
+            "n_answered": 24
+          },
+          {
+            "threshold": 7.9846,
+            "coverage": 1.0,
+            "accuracy_answered": 0.9583,
+            "unanswerable_abstention_rate": 0.5,
+            "n_answered": 24
+          },
+          {
+            "threshold": 11.0128,
+            "coverage": 0.9167,
+            "accuracy_answered": 0.9091,
+            "unanswerable_abstention_rate": 0.8333,
+            "n_answered": 22
+          },
+          {
+            "threshold": 15.9035,
+            "coverage": 0.75,
+            "accuracy_answered": 0.9444,
+            "unanswerable_abstention_rate": 1.0,
+            "n_answered": 18
+          },
+          {
+            "threshold": 16.8835,
+            "coverage": 0.5833,
+            "accuracy_answered": 0.9286,
+            "unanswerable_abstention_rate": 1.0,
+            "n_answered": 14
+          },
+          {
+            "threshold": 20.0522,
+            "coverage": 0.375,
+            "accuracy_answered": 0.8889,
+            "unanswerable_abstention_rate": 1.0,
+            "n_answered": 9
+          },
+          {
+            "threshold": 24.8784,
+            "coverage": 0.2083,
+            "accuracy_answered": 1.0,
+            "unanswerable_abstention_rate": 1.0,
+            "n_answered": 5
+          },
+          {
+            "threshold": 35.2803,
+            "coverage": 0.0833,
+            "accuracy_answered": 1.0,
+            "unanswerable_abstention_rate": 1.0,
+            "n_answered": 2
+          },
+          {
+            "threshold": 38.9046,
+            "coverage": 0.0,
+            "accuracy_answered": 0.0,
+            "unanswerable_abstention_rate": 1.0,
+            "n_answered": 0
+          }
+        ],
+        "hybrid": [
+          {
+            "threshold": 0.0,
+            "coverage": 1.0,
+            "accuracy_answered": 1.0,
+            "unanswerable_abstention_rate": 0.1667,
+            "n_answered": 24
+          },
+          {
+            "threshold": 0.9919,
+            "coverage": 0.9583,
+            "accuracy_answered": 1.0,
+            "unanswerable_abstention_rate": 0.6667,
+            "n_answered": 23
+          },
+          {
+            "threshold": 1.0,
+            "coverage": 0.7083,
+            "accuracy_answered": 1.0,
+            "unanswerable_abstention_rate": 0.8333,
+            "n_answered": 17
+          },
+          {
+            "threshold": 1.01,
+            "coverage": 0.0,
+            "accuracy_answered": 0.0,
+            "unanswerable_abstention_rate": 1.0,
+            "n_answered": 0
+          }
+        ]
+      },
+      "end_to_end_default_tfidf_sentence": {
+        "mean_groundedness": 1.0,
+        "abstentions_answerable": 0,
+        "abstentions_unanswerable": 1,
+        "citation_accuracy_answered": 1.0,
+        "examples": [
+          {
+            "question": "How does Travelers describe catastrophe losses from hurricanes, wildfires and changing climate conditions?",
+            "answer": "Insurance-Related Risks High levels of catastrophe losses, including as a result of factors such as increased concentrations of insured exposures in catastrophe-prone areas and changing climate conditions, could materially and adversely affect our results of operations, our financial position and/or liquidity, and could adversely impact our ratings, our ability to raise capital and the availability and cost of reinsurance. [trv-10k-fy2025-excerpt] Climate studies by government agencies, academic institutions, catastrophe modeling organizations and other groups indicate that an increase in the frequency and/or intensity of hurricanes, hail and severe convective storms, heavy precipitation events and associated river, urban and flash flooding, sea level rise, droughts, heat waves and wildfires has occurred, and can be expected into the future. [trv-10k-fy2025-excerpt] See \u201cItem 7\u2014Management\u2019s Discussion and Analysis of Financial Condition and Results of Operations\u2014Catastrophe Modeling\u201d and \u201c\u2014Changing Climate Conditions.\u201d [trv-10k-fy2025-excerpt] See \u201cItem 7\u2014Management\u2019s Discussion and Analysis of Financial Condition and Results of Operations\u2014Catastrophe Modeling\u201d and \u201c\u2014Changing Climate Conditions.\u201d All of the catastrophe modeling tools that we use or rely on to evaluate our catastrophe exposures are based on significant assumptions and judgments and are subject to error and mis-estimation. [trv-10k-fy2025-excerpt]",
+            "citations": [
+              "trv-10k-fy2025-excerpt"
+            ]
+          },
+          {
+            "question": "Why could inadequate loss reserves or reserve estimation uncertainty hurt Travelers' results?",
+            "answer": "Due to the inherent uncertainty underlying loss reserve estimates, the final resolution of the estimated liability for claims and claim adjustment expenses will likely be higher or lower than the related loss reserves at the reporting date. [trv-10k-fy2025-excerpt] Therefore, management often considers varying individual viewpoints as part of its estimation of loss reserves. [trv-10k-fy2025-excerpt] The impact of many of these items on ultimate costs for loss reserves could be material and is difficult to estimate. [trv-10k-fy2025-excerpt] Loss reserve estimation difficulties also differ significantly by product line due to differences in claim complexity, the volume of claims, the potential severity of individual claims, the determination of occurrence date for a claim and lags in reporting of events to insurers, among other factors. [trv-10k-fy2025-excerpt]",
+            "citations": [
+              "trv-10k-fy2025-excerpt"
+            ]
+          },
+          {
+            "question": "How do inflation and social inflation affect Travelers' claims costs and reserves?",
+            "answer": "As a result, an increase in medical inflation could materially and adversely impact our loss costs and our claims and claim adjustment expense reserves. [trv-10k-fy2025-excerpt] In addition to the impact of inflation on reserves, on a going forward basis, we may not be able to offset the impact of inflation on our loss costs with sufficient price increases. [trv-10k-fy2025-excerpt] The impact of inflation on loss costs could be more pronounced for those lines of business that are considered \u201clong tail,\u201d such as general liability and workers\u2019 compensation, as they require a relatively long period of time to finalize and settle claims for a given accident year or require payouts over a long period of time. [trv-10k-fy2025-excerpt] In addition, a significant portion of claims costs, including those in \u201clong tail\u201d lines of business, consists of medical costs. [trv-10k-fy2025-excerpt]",
+            "citations": [
+              "trv-10k-fy2025-excerpt"
+            ]
+          }
+        ]
+      },
+      "benchmarks": {
+        "tfidf": {
+          "retriever": "tfidf",
+          "n_chunks": 248,
+          "index_seconds": 0.32852113499984625,
+          "query_mean_ms": 1.72583610002827,
+          "query_p50_ms": 1.5379740000298625,
+          "query_p95_ms": 2.916659999982585,
+          "queries_per_second": 579.4292980565301
+        },
+        "bm25": {
+          "retriever": "bm25",
+          "n_chunks": 248,
+          "index_seconds": 0.397040909999987,
+          "query_mean_ms": 0.08070386666834868,
+          "query_p50_ms": 0.08275400000457012,
+          "query_p95_ms": 0.10676000010789721,
+          "queries_per_second": 12390.980027134075
+        },
+        "hybrid": {
+          "retriever": "hybrid",
+          "n_chunks": 248,
+          "index_seconds": 0.9793519059999198,
+          "query_mean_ms": 8.072047233357202,
+          "query_p50_ms": 8.394627999905424,
+          "query_p95_ms": 17.678208000006634,
+          "queries_per_second": 123.88430977801593
+        }
+      }
     }
+  },
+  "scaling_replicated_chunks": {
+    "500": {
+      "tfidf": {
+        "retriever": "tfidf",
+        "n_chunks": 500,
+        "index_seconds": 0.803623966999794,
+        "query_mean_ms": 9.215030599989404,
+        "query_p50_ms": 13.837282999929812,
+        "query_p95_ms": 16.641854999988936,
+        "queries_per_second": 108.51835912526973
+      },
+      "bm25": {
+        "retriever": "bm25",
+        "n_chunks": 500,
+        "index_seconds": 0.68185640899992,
+        "query_mean_ms": 0.12048659997769089,
+        "query_p50_ms": 0.11829699997178977,
+        "query_p95_ms": 0.15395099990200833,
+        "queries_per_second": 8299.678140018545
+      },
+      "hybrid": {
+        "retriever": "hybrid",
+        "n_chunks": 500,
+        "index_seconds": 0.5096321099999841,
+        "query_mean_ms": 2.3776757332901375,
+        "query_p50_ms": 2.381599000045753,
+        "query_p95_ms": 2.756199000032211,
+        "queries_per_second": 420.57879718368406
+      }
+    },
+    "2000": {
+      "tfidf": {
+        "retriever": "tfidf",
+        "n_chunks": 2000,
+        "index_seconds": 1.2904191790000823,
+        "query_mean_ms": 20.342903866609657,
+        "query_p50_ms": 17.59292099995946,
+        "query_p95_ms": 63.46294899981331,
+        "queries_per_second": 49.15719046587913
+      },
+      "bm25": {
+        "retriever": "bm25",
+        "n_chunks": 2000,
+        "index_seconds": 0.9878454419999798,
+        "query_mean_ms": 0.3917831333334713,
+        "query_p50_ms": 0.3855579998344183,
+        "query_p95_ms": 0.48431599998366437,
+        "queries_per_second": 2552.4324936899134
+      },
+      "hybrid": {
+        "retriever": "hybrid",
+        "n_chunks": 2000,
+        "index_seconds": 4.9979746570002135,
+        "query_mean_ms": 30.402902933322668,
+        "query_p50_ms": 18.19036500000948,
+        "query_p95_ms": 75.04058499989696,
+        "queries_per_second": 32.891595983223176
+      }
+    },
+    "5000": {
+      "tfidf": {
+        "retriever": "tfidf",
+        "n_chunks": 5000,
+        "index_seconds": 5.431942886999877,
+        "query_mean_ms": 70.71719940001155,
+        "query_p50_ms": 88.98958700001458,
+        "query_p95_ms": 97.10359400014568,
+        "queries_per_second": 14.140831487733331
+      },
+      "bm25": {
+        "retriever": "bm25",
+        "n_chunks": 5000,
+        "index_seconds": 1.5128946220002035,
+        "query_mean_ms": 1.0229561999646346,
+        "query_p50_ms": 0.958986000114237,
+        "query_p95_ms": 1.553868999963015,
+        "queries_per_second": 977.558961013748
+      },
+      "hybrid": {
+        "retriever": "hybrid",
+        "n_chunks": 5000,
+        "index_seconds": 6.5068718790003,
+        "query_mean_ms": 38.33509680004378,
+        "query_p50_ms": 22.454635000030976,
+        "query_p95_ms": 88.77599600009489,
+        "queries_per_second": 26.08575648617791
+      }
+    }
+  },
+  "figures": [
+    "results/figures/retrieval_comparison.svg",
+    "results/figures/chunking_comparison.svg",
+    "results/figures/abstention_curves.svg",
+    "results/figures/latency_scaling.svg"
   ]
 }

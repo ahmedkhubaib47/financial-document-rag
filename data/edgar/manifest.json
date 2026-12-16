@@ -1,0 +1,78 @@
+{
+  "source": "SEC EDGAR (public filings)",
+  "max_chars_per_section": 20000,
+  "filings": [
+    {
+      "ticker": "TRV",
+      "company": "The Travelers Companies, Inc.",
+      "cik": 86312,
+      "accession_number": "0000086312-26-000065",
+      "filing_date": "2026-02-12",
+      "report_date": "2025-12-31",
+      "primary_document": "trv-20251231.htm",
+      "url": "https://www.sec.gov/Archives/edgar/data/86312/000008631226000065/trv-20251231.htm",
+      "file": "trv-10k-fy2025-excerpt.md",
+      "excerpt_chars": 39929,
+      "section_chars": {
+        "Item 1A. Risk Factors": 19967,
+        "Item 7. Management's Discussion and Analysis": 19482
+      },
+      "raw_html_bytes": 6901554,
+      "sha256": "7a952e08afa02084242f857221128979258fbe64dd8125acb9c7061cab555c39"
+    },
+    {
+      "ticker": "AFL",
+      "company": "Aflac Incorporated",
+      "cik": 4977,
+      "accession_number": "0001628280-26-011402",
+      "filing_date": "2026-02-25",
+      "report_date": "2025-12-31",
+      "primary_document": "afl-20251231.htm",
+      "url": "https://www.sec.gov/Archives/edgar/data/4977/000162828026011402/afl-20251231.htm",
+      "file": "afl-10k-fy2025-excerpt.md",
+      "excerpt_chars": 40423,
+      "section_chars": {
+        "Item 1A. Risk Factors": 19960,
+        "Item 7. Management's Discussion and Analysis": 19995
+      },
+      "raw_html_bytes": 8903512,
+      "sha256": "5743eaa41df790c081e58a5cb004770b0944133c85a3aeee5f9f7be1238e00bf"
+    },
+    {
+      "ticker": "MET",
+      "company": "MetLife, Inc.",
+      "cik": 1099219,
+      "accession_number": "0001099219-26-000013",
+      "filing_date": "2026-02-19",
+      "report_date": "2025-12-31",
+      "primary_document": "met-20251231.htm",
+      "url": "https://www.sec.gov/Archives/edgar/data/1099219/000109921926000013/met-20251231.htm",
+      "file": "met-10k-fy2025-excerpt.md",
+      "excerpt_chars": 39751,
+      "section_chars": {
+        "Item 1A. Risk Factors": 19631,
+        "Item 7. Management's Discussion and Analysis": 19654
+      },
+      "raw_html_bytes": 13958772,
+      "sha256": "6c9bc428ac2f94e834b3d2c5eb6062d9eaf3bacd69fe0ba2e4232044564fab9c"
+    },
+    {
+      "ticker": "ALL",
+      "company": "The Allstate Corporation",
+      "cik": 899051,
+      "accession_number": "0000899051-26-000031",
+      "filing_date": "2026-02-20",
+      "report_date": "2025-12-31",
+      "primary_document": "all-20251231.htm",
+      "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000031/all-20251231.htm",
+      "file": "all-10k-fy2025-excerpt.md",
+      "excerpt_chars": 39382,
+      "section_chars": {
+        "Item 1A. Risk Factors": 19563,
+        "Item 7. Management's Discussion and Analysis": 19343
+      },
+      "raw_html_bytes": 8064287,
+      "sha256": "01d7aea0abffa0bc296d52ae4f626eb3c18d958dcc30e86b9be1262d2cea7cd0"
+    }
+  ]
+}

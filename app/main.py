@@ -26,10 +26,13 @@ from finrag.pipeline import RAGPipeline  # noqa: E402
 app = FastAPI(
     title="Financial Document RAG",
     description="Grounded question answering over financial documents.",
-    version="0.1.0",
+    version="0.2.0",
 )
 
-pipeline = RAGPipeline()
+pipeline = RAGPipeline(
+    retriever=os.environ.get("FINRAG_RETRIEVER", "tfidf"),
+    chunking=os.environ.get("FINRAG_CHUNKING", "sentence"),
+)
 _SAMPLE_DIR = Path(__file__).resolve().parents[1] / "data" / "sample"
 if os.environ.get("FINRAG_LOAD_SAMPLE", "1") == "1" and _SAMPLE_DIR.is_dir():
     pipeline.ingest_directory(_SAMPLE_DIR)
@@ -56,6 +59,8 @@ def health() -> dict:
         "status": "ok",
         "documents_indexed": len(pipeline.documents),
         "chunks_indexed": pipeline.index.size,
+        "retriever": pipeline.retriever_name,
+        "chunking": pipeline.chunking_strategy,
     }
 
 

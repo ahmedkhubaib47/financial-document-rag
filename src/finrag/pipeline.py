@@ -9,7 +9,8 @@ from .chunking import chunk_corpus
 from .documents import Document, load_corpus
 from .generation import AnswerBackend, ExtractiveAnswerBackend
 from .grounding import GroundingReport, verify_grounding
-from .index import SearchResult, TfidfIndex
+from .index import SearchResult
+from .retrievers import make_retriever
 from .redaction import redact_sensitive
 
 
@@ -31,11 +32,15 @@ class RAGPipeline:
         backend: AnswerBackend | None = None,
         max_chars: int = 900,
         overlap_sentences: int = 1,
+        retriever: str = "tfidf",
+        chunking: str = "sentence",
     ):
         self.backend = backend or ExtractiveAnswerBackend()
         self.max_chars = max_chars
         self.overlap_sentences = overlap_sentences
-        self.index = TfidfIndex()
+        self.retriever_name = retriever
+        self.chunking_strategy = chunking
+        self.index = make_retriever(retriever)
         self.documents: list[Document] = []
         self.redaction_counts: dict[str, int] = {}
 
@@ -56,7 +61,12 @@ class RAGPipeline:
                     metadata=document.metadata,
                 )
             )
-        chunks = chunk_corpus(redacted_documents, self.max_chars, self.overlap_sentences)
+        chunks = chunk_corpus(
+            redacted_documents,
+            self.max_chars,
+            self.overlap_sentences,
+            strategy=self.chunking_strategy,
+        )
         self.index.fit(chunks)
         self.documents = redacted_documents
         self.redaction_counts = totals
