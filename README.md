@@ -1,6 +1,8 @@
 # Financial Document RAG
 
-**Ahmed Khubaib** — MS in Quantitative Risk Analysis and Management, Georgia State University (expected May 2027); BSc (Hons) Management Science, LUMS.
+Ahmed Khubaib — MS in Quantitative Risk Analysis and Management, Georgia State University (expected May 2027); BSc (Hons) Management Science, LUMS
+
+## Abstract
 
 A retrieval-augmented generation (RAG) system for financial documents with
 grounded citations, measured retrieval quality, and calibrated abstention —
@@ -9,6 +11,21 @@ evaluated on a synthetic corpus and on real public SEC EDGAR 10-K excerpts.
 > **Note:** This is my own work, developed independently. The synthetic corpus
 > describes fictional institutions; the EDGAR corpus is public SEC filings
 > (see provenance below). No proprietary code or data is included.
+
+## Research question and contribution
+
+For financial-document question answering, which design choices
+actually drive measured quality: the chunking strategy, the lexical
+retriever, or the abstention threshold? The contribution is a
+controlled comparison — three chunking strategies crossed with three
+retrievers (TF-IDF, BM25, hybrid reciprocal-rank fusion) on two
+labeled corpora with unanswerable questions included — that separates
+retrieval quality (section-level Recall@k, MRR, nDCG) from abstention
+behavior (coverage/accuracy/unanswerable-declined sweeps), and shows
+where a fused rank score cannot serve as a confidence signal. Answers
+are extractive and cited, so groundedness is guaranteed by design and
+the retrieval and abstention layers can be measured without a
+generative model's variance confounding the comparison.
 
 ## Problem
 
@@ -110,6 +127,15 @@ numbers, filing dates, source URLs, SHA-256 — is in `data/edgar/manifest.json`
 | MetLife, Inc. | MET | 0001099219-26-000013 | 2026-02-19 | 2025-12-31 | 39,751 chars |
 | The Allstate Corporation | ALL | 0000899051-26-000031 | 2026-02-20 | 2025-12-31 | 39,382 chars |
 
+**Access and reuse.** SEC filings are public documents retrieved from
+SEC EDGAR under the SEC's fair-access policy (descriptive User-Agent,
+spaced requests; no account or API key). Only short excerpts are
+committed, with accession numbers, filing dates, source URLs, and
+SHA-256 hashes in `data/edgar/manifest.json` so any excerpt can be
+traced to its filing; raw filing HTML is cached locally and
+git-ignored. The synthetic corpus and both labeled query sets were
+written for this project and describe fictional institutions.
+
 Labeled queries: `data/eval/queries_edgar.json` (24 answerable — six per
 company across Risk Factors and MD&A — and 6 unanswerable). Questions were
 written against topics verified present in the downloaded excerpts.
@@ -119,7 +145,7 @@ large banks' 10-Ks incorporate MD&A by reference to later pages rather than
 under the Item 7 heading, so the extractor targets filers with conventional
 Item 7 sections; it raises rather than guessing when a section is not found.
 
-## Methodology
+## Methods
 
 - **Relevance levels.** A retrieved chunk is a hit at *document* level when its
   document is labeled relevant, and at *section* level when its section also
@@ -243,7 +269,7 @@ duplicated): BM25 median query latency grows 0.12 → 0.96 ms, TF-IDF
 
 ![Latency scaling](results/figures/latency_scaling.svg)
 
-## Running locally
+## Reproducibility
 
 ```bash
 pip install -r requirements.txt
@@ -274,6 +300,21 @@ uvicorn app.main:app --reload
 docker build -t financial-document-rag . && docker run -p 8000:8000 financial-document-rag
 ```
 
+Environment: Python 3.12 in the committed `Dockerfile` (the code also
+runs on Python 3.10 or later); dependencies are pinned as minimum
+versions in `requirements.txt`, with tests and figures in
+`requirements-dev.txt`. Retrieval, chunking, evaluation, and
+abstention sweeps are deterministic given the committed corpora and
+query sets — no random seed affects the reported quality metrics.
+Latency and throughput figures are timing measurements on a shared
+development machine and will differ on other hardware; treat them as
+comparative, as noted under Methodology. Re-running
+`python scripts/run_evaluation.py` regenerates
+`results/evaluation.json`, `results/summary.md`, and the figures from
+the committed data, offline; only refreshing the EDGAR corpus
+(`scripts/download_edgar.py`) needs network access to sec.gov, and a
+refresh can change excerpts if newer filings have appeared.
+
 ## Limitations
 
 - **Demonstration scale.** Four filing excerpts (~160 KB) and a 10 KB synthetic
@@ -297,6 +338,38 @@ docker build -t financial-document-rag . && docker run -p 8000:8000 financial-do
   company, making document-level retrieval easier than anonymous queries.
 - **Latency numbers** come from a shared development machine and are
   comparative only.
+
+## References
+
+- Lewis, P. et al. (2020). Retrieval-augmented generation for
+  knowledge-intensive NLP tasks. *Advances in Neural Information
+  Processing Systems* 33.
+- Robertson, S. and Zaragoza, H. (2009). The probabilistic relevance
+  framework: BM25 and beyond. *Foundations and Trends in Information
+  Retrieval* 3(4).
+- Salton, G. and Buckley, C. (1988). Term-weighting approaches in
+  automatic text retrieval. *Information Processing & Management*
+  24(5), 513–523.
+- Cormack, G. V., Clarke, C. L. A. and Büttcher, S. (2009). Reciprocal
+  rank fusion outperforms Condorcet and individual rank learning
+  methods. *Proceedings of SIGIR 2009*.
+- U.S. Securities and Exchange Commission. EDGAR full-text filing
+  archive. https://www.sec.gov/edgar
+
+## Citation
+
+If you use this work, please cite it as below (see also
+[`CITATION.cff`](CITATION.cff)):
+
+```bibtex
+@software{khubaib_financial_document_rag_2026,
+  author  = {Khubaib, Ahmed},
+  title   = {Financial Document RAG},
+  year    = {2026},
+  version = {0.1.0},
+  url     = {https://github.com/ahmedkhubaib47/financial-document-rag}
+}
+```
 
 ## Status
 

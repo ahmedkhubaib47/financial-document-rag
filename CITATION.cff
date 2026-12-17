@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Financial Document RAG"
+abstract: "Retrieval-augmented generation for financial documents with extractive cited answers and calibrated abstention: three chunking strategies crossed with TF-IDF, BM25, and hybrid reciprocal-rank fusion, evaluated at section level on a synthetic corpus and on public SEC EDGAR 10-K excerpts with labeled answerable and unanswerable questions."
+type: software
+version: 0.1.0
+date-released: 2026-12-17
+repository-code: "https://github.com/ahmedkhubaib47/financial-document-rag"
+url: "https://github.com/ahmedkhubaib47/financial-document-rag"
+authors:
+  - family-names: "Khubaib"
+    given-names: "Ahmed"
+    affiliation: "Georgia State University"
+keywords:
+  - retrieval-augmented generation
+  - BM25
+  - TF-IDF
+  - reciprocal rank fusion
+  - abstention
+  - SEC EDGAR
+  - groundedness
