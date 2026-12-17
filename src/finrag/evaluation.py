@@ -12,7 +12,7 @@ Relevance can be judged at two granularities:
 
 Labeled queries may also be *unanswerable* (``answerable: false``, no
 relevant documents): questions whose answer is not in the corpus. They
-are excluded from recall/MRR and used to measure abstention behaviour —
+are excluded from recall/MRR and used to measure abstention behavior —
 a good system should decline them rather than answer from an
 irrelevant passage.
 """

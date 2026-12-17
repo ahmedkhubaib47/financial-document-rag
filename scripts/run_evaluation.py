@@ -131,7 +131,7 @@ def evaluate_corpus(config: dict, skip_benchmarks: bool) -> dict:
             }
             for p in abstention_sweep(index, queries)
         ]
-    # End-to-end default pipeline behaviour.
+    # End-to-end default pipeline behavior.
     pipeline = RAGPipeline()
     pipeline.ingest(load_corpus(config["directory"]))
     grounded, abstained_ans, abstained_unans, cited_relevant, answered = [], 0, 0, 0, 0
@@ -290,10 +290,18 @@ def summary_markdown(report: dict) -> str:
             f"## {corpus['label']}",
             "",
             f"Provenance: {corpus['provenance']}. {corpus['documents']} documents, "
-            f"{corpus['document_chars']} characters; "
+            f"{corpus['document_chars']:,} characters; "
             f"{corpus['queries']['answerable']} answerable + "
             f"{corpus['queries']['unanswerable']} unanswerable labeled queries. "
-            f"Redactions at ingestion: {corpus['redactions_at_ingestion'] or 'none'}.",
+            "Redactions at ingestion: "
+            + (
+                ", ".join(
+                    f"{kind.replace('_', ' ')} {count}"
+                    for kind, count in corpus["redactions_at_ingestion"].items()
+                )
+                or "none"
+            )
+            + ".",
             "",
             "Section-level retrieval (hit = relevant document *and* section):",
             "",
@@ -335,7 +343,7 @@ def summary_markdown(report: dict) -> str:
         if "benchmarks" in corpus:
             lines += [
                 "",
-                "Latency (sentence chunking, shared dev machine, min-of-repeats; comparative only):",
+                "Latency (sentence chunking, shared development machine, min-of-repeats; comparative only):",
                 "",
                 "| Retriever | Chunks | Index (s) | Query mean (ms) | p50 (ms) | p95 (ms) | Queries/s |",
                 "|---|---:|---:|---:|---:|---:|---:|",
@@ -352,7 +360,7 @@ def summary_markdown(report: dict) -> str:
         lines += [
             "## Latency scaling (replicated chunks)",
             "",
-            "EDGAR sentence chunks duplicated with distinct ids to reach each index",
+            "EDGAR sentence chunks duplicated with distinct identifiers to reach each index",
             "size; measures latency growth only, not retrieval quality.",
             "",
             "| Chunks | Retriever | Index (s) | Query p50 (ms) | Query p95 (ms) | Queries/s |",

@@ -1,15 +1,22 @@
 # Financial Document RAG
 
+**Ahmed Khubaib** — MS in Quantitative Risk Analysis and Management, Georgia State University (expected May 2027); BSc (Hons) Management Science, LUMS.
+
 A retrieval-augmented generation (RAG) system for financial documents with
 grounded citations, measured retrieval quality, and calibrated abstention —
 evaluated on a synthetic corpus and on real public SEC EDGAR 10-K excerpts.
 
-> **Disclosure:** This is an independent demonstration developed for portfolio
-> purposes. It is not Truist's system and contains no Truist or FanDuel source
-> code, proprietary architecture, internal data, or research materials. It
-> reflects skills from graduate research experience involving a Truist-related
-> project at Georgia State University. The synthetic corpus describes fictional
-> institutions; the EDGAR corpus is public SEC filings (see provenance below).
+> **Note:** This is my own work, developed independently. The synthetic corpus
+> describes fictional institutions; the EDGAR corpus is public SEC filings
+> (see provenance below). No proprietary code or data is included.
+
+## Problem
+
+Financial-document question answering must retrieve the correct
+passage, cite it, and decline questions the corpus cannot answer.
+This project implements that pipeline with lexical retrievers and
+extractive, cited answers, and measures retrieval quality and
+abstention behavior on a synthetic corpus and on public SEC filings.
 
 ## What this project demonstrates
 
@@ -61,6 +68,21 @@ documents ─▶ redaction ─▶ chunking ─▶ index ─▶ retrieval ─▶ 
 | `src/finrag/pipeline.py` | End-to-end ingest → answer pipeline (configurable retriever/chunking) |
 | `src/finrag/cli.py` | `python -m finrag query / evaluate / download-edgar` |
 | `app/main.py` | FastAPI service (`/health`, `/ingest`, `/query`) |
+
+## Repository structure
+
+```
+src/finrag/   documents, redaction, chunking, index, retrievers,
+              generation, grounding, evaluation, EDGAR download,
+              benchmark, pipeline, CLI
+app/          FastAPI service
+data/sample/  synthetic corpus (fictional institutions)
+data/edgar/   public SEC filing excerpts and provenance manifest
+data/eval/    labeled evaluation queries
+scripts/      run_evaluation.py, download_edgar.py
+results/      evaluation JSON, summary tables, figures
+tests/        38 tests
+```
 
 ## Corpora and provenance
 
@@ -149,7 +171,7 @@ SEC EDGAR corpus — 24 answerable queries:
 | sentence | 248 | hybrid | 0.833 | 1.000 | 1.000 | 0.906 | 0.930 |
 | section | 264 | tfidf / bm25 / hybrid | 0.833 | 1.000 | 1.000 | 0.904 | 0.928 |
 
-Reading the results honestly:
+Interpretation:
 
 - **Chunking matters most where sections are short.** On the synthetic corpus,
   fixed/sentence chunks span section boundaries (only 13 chunks for 18
@@ -158,14 +180,14 @@ Reading the results honestly:
   the heading prefix, so treat the perfect score as a small-corpus artifact,
   not a general claim. On EDGAR, where sections are long, all strategies reach
   Recall@5 = 1.000 and differ only in MRR (fixed/sentence TF-IDF best, 0.925).
-- **Retrievers are close on these corpora.** TF-IDF edges BM25 on EDGAR MRR;
+- **Retrievers are close on these corpora.** TF-IDF has slightly higher EDGAR MRR than BM25;
   hybrid RRF lands between its components rather than above both, which is
   expected when the two rankings largely agree. The synthetic corpus is too
   small to separate them at all (identical metrics).
 - **End-to-end** (default TF-IDF + sentence): mean groundedness 1.000 on both
   corpora; citation accuracy among answered 1.000; but at the default 0.05
   threshold only 1/8 (synthetic) and 1/6 (EDGAR) unanswerable questions are
-  declined — the threshold, not retrieval, is the weak point, which motivates
+  declined — the threshold, not retrieval, is the limiting factor, which motivates
   the sweep below. The three planted synthetic identifiers were redacted at
   ingestion; EDGAR ingestion required no redactions (accession numbers and
   year sequences correctly survive the Luhn-checked card pattern).
@@ -190,7 +212,7 @@ Selected sweep points (full sweep in `results/summary.md`):
 | edgar | bm25 | 15.903 | 0.750 | 0.944 | 1.000 |
 | edgar | hybrid | 1.000 | 0.708 | 1.000 | 0.833 |
 
-- A moderate TF-IDF threshold buys most of the abstention benefit cheaply:
+- A moderate TF-IDF threshold captures most of the abstention benefit at a small coverage cost:
   on EDGAR, 0.122 keeps 91.7% coverage while declining 83.3% of unanswerable
   questions (vs. 16.7% at threshold 0).
 - **Hybrid RRF scores are nearly useless as a confidence signal**: fused scores
@@ -201,7 +223,7 @@ Selected sweep points (full sweep in `results/summary.md`):
 
 ![Abstention curves](results/figures/abstention_curves.svg)
 
-### Latency and throughput (sentence chunking, shared dev machine)
+### Latency and throughput (sentence chunking, shared development machine)
 
 | Corpus | Retriever | Chunks | Index (s) | Query p50 (ms) | Query p95 (ms) | Queries/s |
 |---|---|---:|---:|---:|---:|---:|
@@ -216,7 +238,7 @@ BM25's inverted index is one to two orders of magnitude faster per query than
 TF-IDF cosine over the full chunk matrix at this scale; hybrid pays both
 costs plus fusion. Replicated-chunk scaling (500 → 5,000 chunks, EDGAR text
 duplicated): BM25 median query latency grows 0.12 → 0.96 ms, TF-IDF
-13.8 → 89.0 ms, hybrid 2.4 → 22.5 ms (noisy shared-machine timings; see
+13.8 → 89.0 ms, hybrid 2.4 → 22.5 ms (variable shared-machine timings; see
 `results/summary.md`).
 
 ![Latency scaling](results/figures/latency_scaling.svg)

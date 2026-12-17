@@ -5,7 +5,7 @@ outputs of that run; see `evaluation.json` for the full grid.
 
 ## Synthetic corpus (fictional institutions)
 
-Provenance: synthetic. 6 documents, 10138 characters; 36 answerable + 8 unanswerable labeled queries. Redactions at ingestion: {'payment_card': 1, 'email': 1, 'account_number': 1}.
+Provenance: synthetic. 6 documents, 10,138 characters; 36 answerable + 8 unanswerable labeled queries. Redactions at ingestion: payment card 1, email 1, account number 1.
 
 Section-level retrieval (hit = relevant document *and* section):
 
@@ -49,7 +49,7 @@ Abstention sweep (sentence chunking; threshold = minimum passage score; accuracy
 | hybrid | 1.000 | 1.000 | 0.806 | 0.250 |
 | hybrid | 1.010 | 0.000 | 0.000 | 1.000 |
 
-Latency (sentence chunking, shared dev machine, min-of-repeats; comparative only):
+Latency (sentence chunking, shared development machine, min-of-repeats; comparative only):
 
 | Retriever | Chunks | Index (s) | Query mean (ms) | p50 (ms) | p95 (ms) | Queries/s |
 |---|---:|---:|---:|---:|---:|---:|
@@ -59,7 +59,7 @@ Latency (sentence chunking, shared dev machine, min-of-repeats; comparative only
 
 ## SEC EDGAR 10-K excerpts (TRV, AFL, MET, ALL; FY2025)
 
-Provenance: public SEC filings (see data/edgar/manifest.json). 4 documents, 159481 characters; 24 answerable + 6 unanswerable labeled queries. Redactions at ingestion: none.
+Provenance: public SEC filings (see data/edgar/manifest.json). 4 documents, 159,481 characters; 24 answerable + 6 unanswerable labeled queries. Redactions at ingestion: none.
 
 Section-level retrieval (hit = relevant document *and* section):
 
@@ -104,7 +104,7 @@ Abstention sweep (sentence chunking; threshold = minimum passage score; accuracy
 | hybrid | 1.000 | 0.708 | 1.000 | 0.833 |
 | hybrid | 1.010 | 0.000 | 0.000 | 1.000 |
 
-Latency (sentence chunking, shared dev machine, min-of-repeats; comparative only):
+Latency (sentence chunking, shared development machine, min-of-repeats; comparative only):
 
 | Retriever | Chunks | Index (s) | Query mean (ms) | p50 (ms) | p95 (ms) | Queries/s |
 |---|---:|---:|---:|---:|---:|---:|
@@ -114,7 +114,7 @@ Latency (sentence chunking, shared dev machine, min-of-repeats; comparative only
 
 ## Latency scaling (replicated chunks)
 
-EDGAR sentence chunks duplicated with distinct ids to reach each index
+EDGAR sentence chunks duplicated with distinct identifiers to reach each index
 size; measures latency growth only, not retrieval quality.
 
 | Chunks | Retriever | Index (s) | Query p50 (ms) | Query p95 (ms) | Queries/s |

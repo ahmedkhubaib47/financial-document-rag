@@ -1,4 +1,4 @@
-"""Core data structures and document loading for the financial RAG demo."""
+"""Core data structures and document loading for the financial document RAG demonstration."""
 
 from __future__ import annotations
 

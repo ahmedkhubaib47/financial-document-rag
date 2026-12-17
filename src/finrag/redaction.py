@@ -3,7 +3,7 @@
 Financial documents routinely contain identifiers that must never be echoed
 back by a question-answering system. Redaction runs at ingestion time (so
 identifiers never enter the index) and again on generated answers as a
-defence-in-depth measure.
+defense-in-depth measure.
 """
 
 from __future__ import annotations

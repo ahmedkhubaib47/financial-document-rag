@@ -4,10 +4,8 @@ __pycache__/
 venv/
 .env
 .ipynb_checkpoints/
-data/raw/
-*.csv
-!data/sample/*.csv
 .pytest_cache/
+.DS_Store
 
-# Raw SEC filing HTML cache (multi-MB); excerpts + manifest are committed
+# Raw SEC filing HTML cache (multi-MB); excerpts and manifest are committed
 data/edgar/cache/
