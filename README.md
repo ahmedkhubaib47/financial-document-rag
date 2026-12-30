@@ -378,3 +378,7 @@ strategies, TF-IDF/BM25/hybrid retrieval, grounded cited answers with
 abstention, groundedness verification, document- and section-level retrieval
 evaluation, abstention sweeps, latency benchmarks, SEC EDGAR corpus
 downloader, CLI, FastAPI backend, and Docker deployment.
+
+## License
+
+Code: MIT — see `LICENSE`. The fictional sample documents and evaluation queries in `data/sample/` and `data/eval/` are licensed under CC BY 4.0 — see `LICENSE-DATA`. The SEC EDGAR filings and excerpts in `data/edgar/` are third-party material and are not relicensed here.
